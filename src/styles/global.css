@@ -34,11 +34,13 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Roboto Serif', serif;
-  text-transform: capitalize;
-  font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 144, 'GRAD' 100;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 20, 'GRAD' 20;
 }
 
 html {
+  background-color: var(--color-surface);
   overscroll-behavior: none;
   scrollbar-width: none;
 }
