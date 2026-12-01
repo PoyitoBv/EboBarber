@@ -1,2 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Serif:GRAD,opsz,wdth,wght@-50..100,8..144,50..150,100..900&display=swap');
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
+
+body {
+  font-family: 'Manrope', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto Serif', serif;
+  font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 144, 'GRAD' 100;
+}
