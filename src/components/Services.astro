@@ -1,3 +1,20 @@
-<section id="services" class="px-6 py-16">
-  <h2 class="text-2xl font-bold">Servicios</h2>
+---
+const servicios = [
+  { nombre: 'Haircut', detalle: 'We choose the length and use scissors or clippers to suit your hair texture. We finish with a style you can recreate at home.' },
+  { nombre: 'Beard trim', detalle: 'We even out the volume, tidy the moustache and shape the cheeks and neckline to follow your natural growth.' },
+  { nombre: 'Haircut and beard', detalle: 'We shape your hair and beard in one visit, blending the sideburns and balancing the proportions.' },
+];
+---
+<section id="services" aria-labelledby="services-title" class="bg-surface text-foreground">
+  <div class="mx-auto grid max-w-7xl gap-8 px-6 py-16 md:grid-cols-[1fr_2fr] md:px-12 md:py-24">
+    <h2 id="services-title" class="text-4xl leading-none md:text-5xl">Services</h2>
+    <dl class="divide-y divide-divider border-y border-divider">
+      {servicios.map(({ nombre, detalle }) => (
+        <div class="grid gap-2 py-6 lg:grid-cols-[2fr_3fr] lg:gap-6">
+          <dt class="text-xl font-bold">{nombre}</dt>
+          <dd class="leading-relaxed text-foreground-variant">{detalle}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </section>
