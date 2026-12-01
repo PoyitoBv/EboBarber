@@ -2,11 +2,47 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+@theme inline {
+  --color-primary: #FFB067;
+  --color-secondary: #742D40;
+  --color-tertiary: #294B60;
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-variant: var(--foreground-variant);
+  --color-divider: var(--divider);
+}
+
+:root {
+  --surface: #F5F1E8;
+  --foreground: #211F1C;
+  --foreground-variant: #716B64;
+  --divider: #DED8CE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #211F1C;
+    --foreground: #F5F1E8;
+    --foreground-variant: #DED8CE;
+    --divider: #716B64;
+  }
+}
+
 body {
   font-family: 'Manrope', sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Roboto Serif', serif;
+  text-transform: capitalize;
   font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 144, 'GRAD' 100;
+}
+
+html {
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
