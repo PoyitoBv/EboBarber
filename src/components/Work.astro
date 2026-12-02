@@ -2,9 +2,11 @@
 import Carousel from './widgets/carousel.astro';
 
 const estilos = [
-  { nombre: 'Low fade', imagen: '/degradado-bajo.webp', alt: 'Side view of a low fade with curls on top', detalle: 'Softly tapered sides that let the curls take centre stage.' },
-  { nombre: 'Scissor cut', imagen: '/corte-a-tijera.webp', alt: 'Medium-length wavy hair swept back', detalle: 'Layers that reduce weight and keep the hair moving naturally.' },
-  { nombre: 'Shaped beard', imagen: '/barba-perfilada.webp', alt: 'Short, full beard with a defined cheek line', detalle: 'Fullness along the jaw and a clean line across the cheeks.' },
+  { imagen: '/photos/haircut-1.webp', alt: 'Side view of a short brown haircut with a skin fade' },
+  { imagen: '/photos/haircut-2.webp', alt: 'Dark textured haircut with faded sides' },
+  { imagen: '/photos/haircut-3.webp', alt: 'Back and side view of a dark tapered haircut' },
+  { imagen: '/photos/haircut-4.webp', alt: 'Side view of a fade with longer dark hair on top' },
+  { imagen: '/photos/haircut-5.webp', alt: 'Back view of a short brown haircut with faded sides' },
 ];
 ---
 <div class="bg-[#211f1c]">
@@ -17,7 +19,7 @@ const estilos = [
   </div>
   <div class="-mt-12 min-h-0 flex-1 md:mt-0">
     <Carousel
-      items={estilos.map(({ nombre, imagen, alt, detalle }) => ({ src: imagen, alt, title: nombre, subtitle: detalle }))}
+      items={estilos.map(({ imagen, alt }) => ({ src: imagen, alt }))}
       fit="square"
       cardHeight={0.4}
       scrollDriven
