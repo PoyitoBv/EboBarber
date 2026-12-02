@@ -1,26 +1,31 @@
 ---
+import Carousel from './widgets/carousel.astro';
+
 const estilos = [
   { nombre: 'Low fade', imagen: '/degradado-bajo.webp', alt: 'Side view of a low fade with curls on top', detalle: 'Softly tapered sides that let the curls take centre stage.' },
   { nombre: 'Scissor cut', imagen: '/corte-a-tijera.webp', alt: 'Medium-length wavy hair swept back', detalle: 'Layers that reduce weight and keep the hair moving naturally.' },
   { nombre: 'Shaped beard', imagen: '/barba-perfilada.webp', alt: 'Short, full beard with a defined cheek line', detalle: 'Fullness along the jaw and a clean line across the cheeks.' },
 ];
 ---
-<section id="work" aria-labelledby="work-title" class="bg-[#211f1c] text-stone-100">
-  <div class="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
+<section id="work" data-carousel-progress="0" aria-labelledby="work-title" class="flex h-screen w-full flex-col bg-[#211f1c] text-stone-100">
+  <div class="mx-auto w-full max-w-7xl px-6 pt-16 md:px-12 md:pt-24">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
       <h2 id="work-title" class="text-4xl leading-none md:text-6xl">Style guide</h2>
       <p class="max-w-xs text-sm leading-relaxed text-stone-300">Three references to help you describe the look you want in the chair.</p>
     </div>
-    <div class="grid gap-x-6 gap-y-9 sm:grid-cols-3">
-      {estilos.map(({ nombre, imagen, alt, detalle }) => (
-        <figure>
-          <img src={imagen} alt={alt} width="724" height="724" loading="lazy" class="aspect-square w-full object-cover" />
-          <figcaption class="border-b border-white/20 py-5">
-            <h3 class="text-xl text-primary md:text-2xl">{nombre}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-stone-300">{detalle}</p>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+  </div>
+  <div class="min-h-0 flex-1">
+    <Carousel
+      items={estilos.map(({ nombre, imagen, alt, detalle }) => ({ src: imagen, alt, title: nombre, subtitle: detalle }))}
+      fit="square"
+      cardHeight={0.4}
+      scrollDriven
+      scrollProgressSource="#work"
+      scrollSpeed={2}
+      captions={false}
+      showCounter={false}
+      showSubtitle={false}
+      intro="none"
+    />
   </div>
 </section>

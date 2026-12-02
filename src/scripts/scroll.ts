@@ -5,6 +5,24 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+const updateWorkProgress = (self: ScrollTrigger) => {
+  const work = self.trigger;
+  if (!(work instanceof HTMLElement)) return;
+  work.dataset.carouselProgress = String(self.progress);
+  work.dataset.carouselStart = String(self.start);
+  work.dataset.carouselEnd = String(self.end);
+  work.dispatchEvent(new Event('carousel-progress'));
+};
+
+ScrollTrigger.create({
+  trigger: '#work',
+  start: 'top top',
+  end: () => `+=${window.innerHeight * 2}`,
+  pin: true,
+  onUpdate: updateWorkProgress,
+  onRefresh: updateWorkProgress,
+});
+
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.to('[data-about-parallax]', {
     yPercent: 40,
@@ -100,11 +118,19 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const lenis = new Lenis();
   const update = (time: number) => lenis.raf(time * 1000);
+  const backToTop = document.querySelector<HTMLAnchorElement>('[data-back-to-top]');
+  const scrollToTop = (event: MouseEvent) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    lenis.scrollTo('#hero');
+  };
 
+  backToTop?.addEventListener('click', scrollToTop);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(update);
 
   return () => {
+    backToTop?.removeEventListener('click', scrollToTop);
     gsap.ticker.remove(update);
     lenis.destroy();
   };
