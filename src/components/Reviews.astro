@@ -13,22 +13,19 @@ const reviews = [
       <h2 id="reviews-title" class="text-lg">In their own words</h2>
       <div class="flex items-center gap-4">
         <span id="review-index">01 / 05</span>
-        <span aria-hidden="true" class="h-px w-[200px] max-w-[25vw] bg-current"></span>
+        <span aria-hidden="true" class="relative flex h-1 w-[200px] max-w-[25vw] items-center">
+          <span class="h-px w-full bg-current"></span>
+          <span id="review-progress" class="absolute left-0 h-1 w-full origin-left bg-current"></span>
+        </span>
       </div>
     </div>
     <div class="flex flex-1 flex-col pt-12" aria-live="polite">
       {reviews.map((review, index) => (
         <blockquote data-review hidden={index !== 0}>
-          <p class="flex flex-1 items-center font-serif text-3xl leading-snug text-pretty md:text-5xl">“{review.text}</p>
-          <footer class="mt-8 text-right text-xl uppercase md:text-2xl">— {review.author}</footer>
+          <p class="flex flex-1 select-none items-center font-serif text-3xl leading-snug text-pretty md:text-5xl">“{review.text}</p>
+          <footer class="mt-8 text-right text-2xl uppercase md:text-3xl">— {review.author}</footer>
         </blockquote>
       ))}
-    </div>
-    <div class="flex justify-between gap-4">
-      <div class="flex gap-4">
-        <button type="button" data-review-prev aria-label="Previous review">←</button>
-        <button type="button" data-review-next aria-label="Next review">→</button>
-      </div>
     </div>
   </div>
 </section>
@@ -36,7 +33,10 @@ const reviews = [
 <script>
   const reviews = Array.from(document.querySelectorAll<HTMLElement>('[data-review]'));
   const index = document.querySelector<HTMLElement>('#review-index');
+  const progress = document.querySelector<HTMLElement>('#review-progress');
   let current = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  let animation: Animation | undefined;
 
   function showReview(next: number) {
     current = (next + reviews.length) % reviews.length;
@@ -44,13 +44,29 @@ const reviews = [
     if (index) index.textContent = `${String(current + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}`;
   }
 
-  document.querySelector('[data-review-prev]')?.addEventListener('click', () => showReview(current - 1));
-  document.querySelector('[data-review-next]')?.addEventListener('click', () => showReview(current + 1));
+  function startTimer() {
+    clearTimeout(timer);
+    animation?.cancel();
+    animation = progress?.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 10000, fill: 'forwards' },
+    );
+    timer = setTimeout(advance, 10000);
+  }
+
+  function advance() {
+    showReview(current + 1);
+    startTimer();
+  }
+
+  document.querySelector('#reviews')?.addEventListener('click', advance);
+  startTimer();
 </script>
 
 <style>
   #reviews-title {
-    font-variation-settings: 'wght' 500, 'wdth' 50, 'opsz' 20, 'GRAD' 0;
+    font-family: 'Manrope', sans-serif;
+    font-variation-settings: 'wght' 500;
   }
   [data-review]:not([hidden]) {
     display: flex;

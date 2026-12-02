@@ -1,8 +1,9 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 // Keep native scrolling when the user requests reduced motion.
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
