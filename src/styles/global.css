@@ -3,7 +3,7 @@
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-primary: #FFB067;
+  --color-primary: #FFD166;
   --color-secondary: #742D40;
   --color-tertiary: #294B60;
   --color-surface: var(--surface);
