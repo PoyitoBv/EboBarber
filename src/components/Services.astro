@@ -1,5 +1,6 @@
 ---
 import Loyalty from './Loyalty.astro';
+import FreeDrink from './widgets/FreeDrink.astro';
 
 const servicios = [
   { categoria: 'Haircuts', opciones: [{ nombre: 'Normal hair cut', precio: '£15' }, { nombre: 'Skin fade', precio: '£18' }, { nombre: 'Scissors cut all over', precio: '£16' }, { nombre: 'Clipper cut all over', precio: '£11' }, { nombre: 'Head clean shave with hot towel', precio: '£16' }] },
@@ -36,6 +37,9 @@ const servicios = [
   </div>
   <div class="relative">
     <div data-services-row class="absolute inset-0 z-10 bg-surface" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-72 -left-8 z-1 -rotate-12 md:top-36 md:left-1/2 md:-translate-x-1/2">
+      <div data-services-drink><FreeDrink /></div>
+    </div>
     <div class="mx-auto grid max-w-7xl gap-x-24 gap-y-16 px-6 py-16 md:grid-cols-2 md:gap-x-40 md:px-12 md:py-24 lg:gap-x-96">
       {servicios.map(({ categoria, opciones }) => (
         <div class="odd:mr-16 even:ml-16 md:odd:mr-0 md:even:ml-0">
@@ -51,7 +55,7 @@ const servicios = [
         </div>
       ))}
       <div class="relative ml-16 self-center bg-tertiary px-6 py-6 text-xl font-bold leading-tight text-white uppercase md:ml-0 md:px-8 md:py-8 md:text-2xl after:absolute after:inset-y-0 after:left-full after:w-screen after:bg-tertiary after:content-['']">
-        <p>Free with every service.</p>
+        <p class="whitespace-nowrap font-['Roboto_Serif',serif] text-[clamp(0.75rem,2.2vw,1.5rem)] font-normal">Free with every service.</p>
         <p>Ear flaming &amp; Nose wax</p>
       </div>
     </div>
