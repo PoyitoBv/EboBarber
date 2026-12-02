@@ -6,15 +6,44 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const description = 'Ebo Barber in Edinburgh offers haircuts, skin fades and beard grooming. Walk-ins are welcome at 130a Slateford Road.';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImage = Astro.site ? new URL('/chair.webp', Astro.site) : undefined;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  name: 'Ebo Barber',
+  ...(canonical && { url: canonical.href }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '130a Slateford Rd',
+    addressLocality: 'Edinburgh',
+    postalCode: 'EH14 1LR',
+    addressCountry: 'GB',
+  },
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#d8d8d8" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {socialImage && <meta property="og:image" content={socialImage.href} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage.href} />}
+    <script type="application/ld+json" set:html={JSON.stringify(business).replace(/</g, '\\u003c')} />
     <script is:inline>
       document.documentElement.classList.add('is-loading');
       history.scrollRestoration = 'manual';

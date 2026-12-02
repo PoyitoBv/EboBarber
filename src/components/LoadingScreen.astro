@@ -68,29 +68,10 @@
       screen.remove();
       document.documentElement.classList.remove('is-loading');
     };
-    const pageLoaded = new Promise<void>((resolve) => {
-      if (document.readyState === 'complete') resolve();
-      else window.addEventListener('load', () => resolve(), { once: true });
-    });
-    const imagesLoaded = Promise.all(Array.from(document.images, (image) => {
-      image.loading = 'eager';
-      return image.decode().catch(() => undefined);
-    }));
-    const carouselReady = new Promise<void>((resolve) => {
-      const carousel = document.querySelector<HTMLElement>('[aria-roledescription="carousel"]');
-      if (!carousel || carousel.dataset.carouselReady === 'true') {
-        resolve();
-        return;
-      }
-      const done = () => {
-        clearTimeout(timeout);
-        carousel.removeEventListener('carousel-ready', done);
-        resolve();
-      };
-      const timeout = window.setTimeout(done, 15000);
-      carousel.addEventListener('carousel-ready', done, { once: true });
-    });
-    const ready = Promise.all([pageLoaded, imagesLoaded, carouselReady]);
+    const heroImage = document.querySelector<HTMLImageElement>('.hero__chair');
+    const ready = heroImage
+      ? Promise.race([heroImage.decode().catch(() => undefined), new Promise<void>(resolve => setTimeout(resolve, 3000))])
+      : Promise.resolve();
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Promise.all([ready, new Promise(resolve => setTimeout(resolve, 600))]).then(finish);
