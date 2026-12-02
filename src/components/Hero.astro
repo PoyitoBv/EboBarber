@@ -1,15 +1,156 @@
-<section id="hero" class="relative isolate flex min-h-[99svh] flex-col justify-between bg-neutral-950 text-stone-50">
-  <img src="/aver.webp" alt="" width="860" height="573" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover object-[53%_center]" />
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-transparent to-black/65"></div>
-  <header class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-6 md:px-12">
-    <a href="#hero" aria-label="Ebo Barber, home" class="text-2xl font-black tracking-tighter">EBO<span class="text-primary">/</span>BARBER</a>
-  </header>
-
-  <div class="mx-auto w-full max-w-7xl px-6 pt-24 pb-12 md:px-12 md:pb-16">
-    <h1 lang="en" class="max-w-5xl text-[clamp(2.6rem,7vw,6rem)] leading-[0.98] font-bold tracking-tight! text-balance">
-      Refine your image,<br /> master your style
-    </h1>
-    <p class="mt-6 max-w-md text-base leading-relaxed text-stone-200 md:text-lg">Scissor cuts, fades and beards with character.</p>
-    <a href="#services" class="mt-7 inline-flex items-center gap-5 bg-primary px-5 py-3 text-sm font-bold text-neutral-950 hover:bg-orange-200">View services <span aria-hidden="true">↓</span></a>
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero__composition">
+    <p class="hero__eyebrow">Happens in the chair</p>
+    <div class="hero__frame">
+      <h1 id="hero-title">Nothing<br />ordinary</h1>
+      <img class="hero__chair" src="/chair.webp" alt="" width="860" height="860" fetchpriority="high" />
+      <p class="hero__welcome">Walk-ins always welcome</p>
+    </div>
+    <button class="hero__button" type="button" data-scroll-to-services>Our services</button>
+  </div>
+  <div class="hero__border-overlay" aria-hidden="true">
+    <div class="hero__composition">
+      <p class="hero__eyebrow">Happens in the chair</p>
+      <div class="hero__frame"></div>
+      <span class="hero__button">Our services</span>
+    </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    height: 98svh;
+    background: #d8d8d8;
+    color: #211f1c;
+    font-family: 'Roboto Serif', serif;
+    --hero-width: 760px;
+    --curve-depth: 9%;
+    --base-mask: radial-gradient(75% var(--curve-depth) at 50% calc(67% + var(--curve-depth)), #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent calc(67% + var(--curve-depth)), #000 calc(67% + var(--curve-depth)));
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: #1e1c1b;
+    mask-image: var(--base-mask);
+    mask-composite: var(--base-mask-composite, add);
+    content: '';
+  }
+
+  .hero__composition {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, var(--hero-width));
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(4rem, 11.5svh, 7rem) 3% 5rem;
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 0.75rem 4.5%;
+    font-size: clamp(0.85rem, 4.2vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero__frame {
+    position: relative;
+    flex: 1;
+    min-height: 31rem;
+    max-height: 40rem;
+    border: 1px solid #211f1c;
+  }
+
+  .hero__border-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    mask-image: var(--base-mask);
+    mask-composite: var(--base-mask-composite, add);
+  }
+
+  .hero__border-overlay .hero__composition { visibility: hidden; }
+  .hero__border-overlay .hero__frame {
+    visibility: visible;
+    border-color: #fff;
+  }
+
+  h1 {
+    position: fixed;
+    top: calc(clamp(4rem, 11.5svh, 7rem) + clamp(1.275rem, 6.3vw, 2.1rem) + 0.75rem + 1px);
+    left: 50%;
+    width: calc(min(100vw, var(--hero-width)) - 6vw - 2px);
+    transform: translateX(-50%);
+    z-index: 0;
+    margin: 0;
+    padding: 0.08em 4% 0;
+    color: #742d40;
+    font-size: clamp(3rem, 15vw, 7rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+    font-variation-settings: 'wght' 900, 'wdth' 75, 'opsz' 20, 'GRAD' 20;
+  }
+
+  .hero__chair {
+    position: absolute;
+    z-index: 2;
+    top: 22%;
+    left: 8%;
+    width: 84%;
+    height: 70%;
+    object-fit: contain;
+  }
+
+  .hero__welcome {
+    position: absolute;
+    z-index: 3;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    margin: 0;
+    color: #d8d8d8;
+    font-size: clamp(1rem, 4vw, 1.55rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .hero__button {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    margin-top: clamp(2.5rem, 7svh, 4.5rem);
+    padding: 0.35rem 1rem 0.35rem 2.1rem;
+    background: #d8d8d8;
+    clip-path: polygon(1.4rem 0, 100% 0, 100% 100%, 0 100%);
+    color: #211f1c;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .hero__button:hover { background: #fff; }
+  .hero__button:focus-visible { outline: 3px solid #742d40; outline-offset: 4px; }
+
+  @media (min-width: 1024px) {
+    .hero { --hero-width: 1200px; }
+  }
+
+  @media (max-width: 767px) {
+    .hero { --curve-depth: 6%; }
+  }
+
+  @media (max-width: 360px) {
+    .hero__frame { min-height: 27rem; }
+    h1 { font-size: 14.5vw; }
+  }
+</style>

@@ -5,6 +5,54 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const hero = document.querySelector<HTMLElement>('#hero');
+  if (!hero) return;
+
+  const restingDepth = () => window.innerWidth < 768 ? 6 : 9;
+  const curve = { depth: restingDepth() };
+  const renderCurve = () => {
+    const depth = Math.max(0.01, Math.abs(curve.depth));
+    if (curve.depth >= 0) {
+      const center = 67 + depth;
+      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% ${center}%, #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent ${center}%, #000 ${center}%)`);
+      hero.style.setProperty('--base-mask-composite', 'add');
+    } else {
+      const center = 67 - depth;
+      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% ${center}%, transparent 99.9%, #000 100%), linear-gradient(to bottom, transparent ${center}%, #000 ${center}%)`);
+      hero.style.setProperty('--base-mask-composite', 'intersect');
+    }
+  };
+  const moveCurve = gsap.quickTo(curve, 'depth', { duration: 0.7, ease: 'power3.out', onUpdate: renderCurve });
+  const resetCurve = gsap.delayedCall(0.15, () => moveCurve(restingDepth())).pause();
+  const trigger = ScrollTrigger.create({
+    trigger: hero,
+    start: 'top bottom',
+    end: 'bottom top',
+    onUpdate: (self) => {
+      moveCurve(gsap.utils.clamp(-40, 45, restingDepth() + self.getVelocity() / 45));
+      resetCurve.restart(true);
+    },
+    onLeave: () => moveCurve(restingDepth()),
+    onLeaveBack: () => moveCurve(restingDepth()),
+  });
+
+  return () => {
+    trigger.kill();
+    resetCurve.kill();
+    hero.style.removeProperty('--base-mask');
+    hero.style.removeProperty('--base-mask-composite');
+  };
+});
+
+ScrollTrigger.create({
+  trigger: '#hero',
+  start: 'top top',
+  end: 'bottom top',
+  onLeave: () => gsap.set('#hero-title', { visibility: 'hidden' }),
+  onEnterBack: () => gsap.set('#hero-title', { visibility: 'visible' }),
+});
+
 const updateWorkProgress = (self: ScrollTrigger) => {
   const work = self.trigger;
   if (!(work instanceof HTMLElement)) return;
@@ -119,19 +167,36 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const lenis = new Lenis();
   const update = (time: number) => lenis.raf(time * 1000);
   const backToTop = document.querySelector<HTMLAnchorElement>('[data-back-to-top]');
+  const servicesLink = document.querySelector<HTMLButtonElement>('[data-scroll-to-services]');
   const scrollToTop = (event: MouseEvent) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     lenis.scrollTo('#hero');
   };
 
+  const scrollToServices = (event: MouseEvent) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    lenis.scrollTo('#services', { duration: 1 });
+  };
+
   backToTop?.addEventListener('click', scrollToTop);
+  servicesLink?.addEventListener('click', scrollToServices);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(update);
 
   return () => {
     backToTop?.removeEventListener('click', scrollToTop);
+    servicesLink?.removeEventListener('click', scrollToServices);
     gsap.ticker.remove(update);
     lenis.destroy();
   };
+});
+
+// Jump directly when the user requests reduced motion.
+gsap.matchMedia().add('(prefers-reduced-motion: reduce)', () => {
+  const servicesButton = document.querySelector<HTMLButtonElement>('[data-scroll-to-services]');
+  const scrollToServices = () => document.querySelector('#services')?.scrollIntoView({ behavior: 'instant' });
+  servicesButton?.addEventListener('click', scrollToServices);
+  return () => servicesButton?.removeEventListener('click', scrollToServices);
 });

@@ -40,7 +40,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 html {
-  background-color: #211F1C;
+  background-color: var(--surface);
   overscroll-behavior: none;
   scrollbar-width: none;
 }
