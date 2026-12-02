@@ -475,6 +475,10 @@ const FlexCarousel = ({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return undefined;
+    const signalReady = () => {
+      container.dataset.carouselReady = 'true';
+      container.dispatchEvent(new Event('carousel-ready', { bubbles: true }));
+    };
     const progressSource = scrollProgressSource ? document.querySelector<HTMLElement>(scrollProgressSource) : null;
 
     const renderer = new Renderer({
@@ -487,6 +491,7 @@ const FlexCarousel = ({
     const gl = renderer.gl;
     if (!renderer.isWebgl2) {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
+      signalReady();
       return undefined;
     }
     gl.clearColor(0, 0, 0, 0);
@@ -649,12 +654,14 @@ const FlexCarousel = ({
           slot.color = [0.5, 0.5, 0.5];
         }
         slot.loaded = true;
+        if (slots.every(item => item.loaded || item.failed)) signalReady();
         dirty = true;
         start();
       };
       image.onerror = () => {
         if (!alive) return;
         slot.failed = true;
+        if (slots.every(item => item.loaded || item.failed)) signalReady();
         dirty = true;
         start();
       };
@@ -1383,6 +1390,7 @@ const FlexCarousel = ({
 
     resize();
     setItems(itemsRef.current);
+    if (!slots.length) signalReady();
 
     return () => {
       alive = false;

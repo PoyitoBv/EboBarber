@@ -28,7 +28,7 @@
     font-family: 'Roboto Serif', serif;
     --hero-width: 760px;
     --curve-depth: 9%;
-    --base-mask: radial-gradient(75% var(--curve-depth) at 50% calc(67% + var(--curve-depth)), #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent calc(67% + var(--curve-depth)), #000 calc(67% + var(--curve-depth)));
+    --base-mask: radial-gradient(75% var(--curve-depth) at 50% calc(67% + var(--curve-depth) + var(--curve-offset, 0px)), #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent calc(67% + var(--curve-depth) + var(--curve-offset, 0px)), #000 calc(67% + var(--curve-depth) + var(--curve-offset, 0px)));
   }
 
   .hero::before {

@@ -7,4 +7,4 @@ type Props = Omit<FlexCarouselProps, 'onChange' | 'onSelect'>;
 const props = Astro.props;
 ---
 
-<FlexCarousel {...props} client:visible />
+<FlexCarousel {...props} client:load />

@@ -15,11 +15,11 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const depth = Math.max(0.01, Math.abs(curve.depth));
     if (curve.depth >= 0) {
       const center = 67 + depth;
-      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% ${center}%, #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent ${center}%, #000 ${center}%)`);
+      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% calc(${center}% + var(--curve-offset, 0px)), #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent calc(${center}% + var(--curve-offset, 0px)), #000 calc(${center}% + var(--curve-offset, 0px)))`);
       hero.style.setProperty('--base-mask-composite', 'add');
     } else {
       const center = 67 - depth;
-      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% ${center}%, transparent 99.9%, #000 100%), linear-gradient(to bottom, transparent ${center}%, #000 ${center}%)`);
+      hero.style.setProperty('--base-mask', `radial-gradient(75% ${depth}% at 50% calc(${center}% + var(--curve-offset, 0px)), transparent 99.9%, #000 100%), linear-gradient(to bottom, transparent calc(${center}% + var(--curve-offset, 0px)), #000 calc(${center}% + var(--curve-offset, 0px)))`);
       hero.style.setProperty('--base-mask-composite', 'intersect');
     }
   };
@@ -65,7 +65,7 @@ const updateWorkProgress = (self: ScrollTrigger) => {
 ScrollTrigger.create({
   trigger: '#work',
   start: 'top top',
-  end: () => `+=${window.innerHeight * 2}`,
+  end: () => `+=${window.innerHeight}`,
   pin: true,
   onUpdate: updateWorkProgress,
   onRefresh: updateWorkProgress,
@@ -103,7 +103,7 @@ gsap.matchMedia().add({
           start: 'top bottom',
           end: 'bottom top',
           onUpdate: (self) => {
-            const src = images[Math.floor(self.progress * 24) % images.length];
+            const src = images[Math.floor(Math.max(0, self.scroll() - self.start) / 24) % images.length];
             if (image.getAttribute('src') !== src) image.src = src;
           },
         });
