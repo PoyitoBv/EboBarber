@@ -10,12 +10,12 @@ const servicios = [
   <div class="grid h-screen grid-rows-[minmax(0,1fr)_repeat(4,minmax(0,100px))_minmax(0,1fr)]" aria-hidden="true">
     {Array.from({ length: 6 }, (_, index) => (
       <div class="relative flex items-center justify-center overflow-hidden">
-        {index === 1 && <div class="relative"><span class="absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap text-xs sm:mr-6">Est. 2026</span><span data-services-text data-services-word class="block text-[clamp(5rem,18vw,7rem)] leading-none tracking-[0.05em] [font-family:'Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">WHAT</span></div>}
-        {index === 2 && <span data-services-text data-services-word class="text-[clamp(5rem,18vw,7rem)] leading-none tracking-[0.05em] [font-family:'Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">WE</span>}
+        {index === 1 && <div class="relative"><span class="absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap text-xs sm:mr-6">Est. 2026</span><span data-services-text data-services-word class="block text-[clamp(5rem,18vw,7rem)] leading-none tracking-wider font-['Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">WHAT</span></div>}
+        {index === 2 && <span data-services-text data-services-word class="text-[clamp(5rem,18vw,7rem)] leading-none tracking-wider font-['Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">WE</span>}
         {index === 3 && (
-          <div class="relative flex h-full items-center justify-center text-[6rem] font-black leading-none [font-family:'Roboto_Serif',serif] [font-variation-settings:'wght'_300,'wdth'_50,'opsz'_20,'GRAD'_20]">
+          <div class="relative flex h-full items-center justify-center text-[6rem] font-black leading-none font-['Roboto_Serif',serif] [font-variation-settings:'wght'_300,'wdth'_50,'opsz'_20,'GRAD'_20]">
             <span data-services-text class="absolute right-full mr-2 text-[5rem]">*</span>
-            <span class="absolute left-full top-1/2 ml-2 w-16 -translate-y-1/2 text-[10px] leading-tight font-normal sm:ml-6 sm:w-auto sm:whitespace-nowrap sm:text-xs [font-family:Manrope,sans-serif] [font-variation-settings:normal]">Edinburgh, Scotland</span>
+            <span class="absolute left-full top-1/2 ml-2 w-16 -translate-y-1/2 text-[10px] leading-tight font-normal sm:ml-6 sm:w-auto sm:whitespace-nowrap sm:text-xs font-[Manrope,sans-serif] [font-variation-settings:normal]">Edinburgh, Scotland</span>
             <div class="flex h-full items-center gap-3 sm:gap-6">
             <span>(</span>
             <img data-services-image src="/corte-a-tijera.webp" alt="" class="h-20 w-20 object-cover" />
@@ -23,7 +23,7 @@ const servicios = [
             </div>
           </div>
         )}
-        {index === 4 && <div class="relative"><span class="absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap text-xs sm:mr-6">Our services</span><span data-services-text data-services-word class="block text-[clamp(5rem,18vw,7rem)] leading-none tracking-[0.05em] [font-family:'Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">DO</span></div>}
+        {index === 4 && <div class="relative"><span class="absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap text-xs sm:mr-6">Our services</span><span data-services-text data-services-word class="block text-[clamp(5rem,18vw,7rem)] leading-none tracking-wider font-['Roboto_Serif',serif] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">DO</span></div>}
         <div data-services-row class="absolute inset-0 bg-surface"></div>
       </div>
     ))}
@@ -45,9 +45,10 @@ const servicios = [
         </div>
       ))}
     </div>
-  </div>
 
-  <div class="relative mx-auto w-full max-w-xl">
-        <img src="/lo.webp" alt="Man with a scissor-cut hairstyle" width="724" height="724" loading="lazy" class="w-full object-cover" />
-      </div>
+    <div class="mx-auto max-w-7xl px-6 py-24 text-center md:px-12 md:pb-40">
+      <p class="font-['Roboto_Serif',serif] text-[clamp(3rem,8vw,7rem)] leading-none uppercase [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">See you when you're ready.</p>
+      <p class="mt-5 text-base">No appointment needed.</p>
+    </div>
+  </div>
 </section>
