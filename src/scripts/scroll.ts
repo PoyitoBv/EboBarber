@@ -5,6 +5,14 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.to('[data-about-parallax]', {
+    yPercent: 40,
+    ease: 'none',
+    scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true },
+  });
+});
+
 gsap.matchMedia().add({
   motion: '(prefers-reduced-motion: no-preference)',
   reducedMotion: '(prefers-reduced-motion: reduce)',
