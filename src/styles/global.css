@@ -3,9 +3,9 @@
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-primary: #FFB067;
-  --color-secondary: #742D40;
-  --color-tertiary: #294B60;
+  --color-primary: #185CFF;
+  --color-secondary: #185CFF;
+  --color-tertiary: #191919;
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-foreground-variant: var(--foreground-variant);
@@ -13,20 +13,12 @@
 }
 
 :root {
-  --surface: #F5F1E8;
-  --foreground: #211F1C;
-  --foreground-variant: #716B64;
-  --divider: #DED8CE;
+  --surface: #EEEDE2;
+  --foreground: #191919;
+  --foreground-variant: #5E5D57;
+  --divider: #AAA99F;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #211F1C;
-    --foreground: #F5F1E8;
-    --foreground-variant: #DED8CE;
-    --divider: #716B64;
-  }
-}
 
 body {
   font-family: 'Manrope', sans-serif;
