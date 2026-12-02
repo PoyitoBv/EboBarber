@@ -1,11 +1,60 @@
-<section id="reviews" aria-labelledby="reviews-title" class="bg-secondary text-stone-50">
-  <div class="mx-auto grid max-w-7xl gap-8 px-6 py-16 md:grid-cols-[1fr_2fr] md:px-12 md:py-24">
-    <div>
-      <h2 id="reviews-title" class="text-3xl">Reviews</h2>
-      <p class="mt-2 text-sm text-orange-100">Sample review</p>
+---
+const reviews = [
+  { text: 'A fresh haircut can change your whole mood, and today I’m honestly so happy with mine. Huge respect to Ebo Barber for the amazing work. Talented and truly one of the best barbers around. Thank you for the clean cut, the good energy, and the confidence boost. Highly recommended to anyone looking for a top-quality barber experience.', author: 'Top Halmat' },
+  { text: 'Best barber I’ve been to, hands down. The attention to detail is next level and they really take their time to get everything perfect. Clean environment, good vibes, and proper professional service from start to finish. Always leave feeling fresh and confident.', author: 'Mohammed Ahmed' },
+  { text: 'Started going here when it opened. This is the first barber to actually listen to what I want, and he’s very polite and friendly. The cleanliness is 100%. He covers all aspects of hair, from cutting, washing and dyeing hair. Top bloke, honestly a great barber in Edinburgh.', author: 'Gordon Porteous' },
+  { text: 'I have been going to Ibo for my haircuts for over 9 years now and every single time my hair is cut to perfection. The shop is very modern and clean and also offers free drinks for customers! I couldn’t recommend this barber more and I have 100% faith that you will leave more than satisfied with your haircut!', author: 'Jack' },
+  { text: 'If I could put more stars I would, haircuts 10/10 and free drinks for customers. Couldn’t recommend this barber enough 👍…', author: 'Daniel Foot' },
+];
+---
+<section id="reviews" aria-labelledby="reviews-title" class="min-h-screen bg-primary text-surface">
+  <div class="flex min-h-screen flex-col px-6 py-6 md:px-12 md:py-12">
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="reviews-title" class="text-lg">In their own words</h2>
+      <div class="flex items-center gap-4">
+        <span id="review-index">01 / 05</span>
+        <span aria-hidden="true" class="h-px w-[200px] max-w-[25vw] bg-current"></span>
+      </div>
     </div>
-    <blockquote class="max-w-3xl">
-      <p class="font-serif text-3xl leading-snug text-pretty md:text-5xl">“I wanted to grow my hair a little longer. They took some weight off the sides and now, with a little water, it falls back into shape.”</p>
-    </blockquote>
+    <div class="flex flex-1 flex-col pt-12" aria-live="polite">
+      {reviews.map((review, index) => (
+        <blockquote data-review hidden={index !== 0}>
+          <p class="flex flex-1 items-center font-serif text-3xl leading-snug text-pretty md:text-5xl">“{review.text}</p>
+          <footer class="mt-8 text-right text-xl uppercase md:text-2xl">— {review.author}</footer>
+        </blockquote>
+      ))}
+    </div>
+    <div class="flex justify-between gap-4">
+      <div class="flex gap-4">
+        <button type="button" data-review-prev aria-label="Previous review">←</button>
+        <button type="button" data-review-next aria-label="Next review">→</button>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const reviews = Array.from(document.querySelectorAll<HTMLElement>('[data-review]'));
+  const index = document.querySelector<HTMLElement>('#review-index');
+  let current = 0;
+
+  function showReview(next: number) {
+    current = (next + reviews.length) % reviews.length;
+    reviews.forEach((review, i) => { review.hidden = i !== current; });
+    if (index) index.textContent = `${String(current + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}`;
+  }
+
+  document.querySelector('[data-review-prev]')?.addEventListener('click', () => showReview(current - 1));
+  document.querySelector('[data-review-next]')?.addEventListener('click', () => showReview(current + 1));
+</script>
+
+<style>
+  #reviews-title {
+    font-variation-settings: 'wght' 500, 'wdth' 50, 'opsz' 20, 'GRAD' 0;
+  }
+  [data-review]:not([hidden]) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+</style>
