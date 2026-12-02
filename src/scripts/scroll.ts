@@ -20,26 +20,67 @@ gsap.matchMedia().add({
       scrollTrigger: { trigger: rows[0], start: 'top 50%' },
     });
     if (!context.conditions?.reducedMotion) {
+      const image = document.querySelector<HTMLImageElement>('[data-services-image]');
+      const images = ['/corte-a-tijera.webp', '/degradado-bajo.webp', '/barba-perfilada.webp'];
+      if (image) {
+        images.forEach((src) => { const preload = new Image(); preload.src = src; });
+        ScrollTrigger.create({
+          trigger: '#services',
+          start: 'top bottom',
+          end: 'bottom top',
+          onUpdate: (self) => {
+            const src = images[Math.floor(self.progress * 24) % images.length];
+            if (image.getAttribute('src') !== src) image.src = src;
+          },
+        });
+      }
+      let textAnimationComplete = false;
+      const words = gsap.utils.toArray<HTMLElement>('[data-services-word]');
+      const listeners = words.map((word) => {
+        const animateWord = (condensed: boolean) => {
+          if (!textAnimationComplete) return;
+          gsap.to(word, {
+            fontVariationSettings: condensed
+              ? '"wght" 200, "wdth" 50, "opsz" 20, "GRAD" 20'
+              : '"wght" 900, "wdth" 100, "opsz" 20, "GRAD" 20',
+            letterSpacing: condensed ? '0em' : '0.05em',
+            duration: 0.6,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          });
+        };
+        const enter = () => animateWord(true);
+        const leave = () => animateWord(false);
+        word.addEventListener('mouseenter', enter);
+        word.addEventListener('mouseleave', leave);
+        return () => {
+          word.removeEventListener('mouseenter', enter);
+          word.removeEventListener('mouseleave', leave);
+        };
+      });
       gsap.fromTo('[data-services-text]',
-        { fontVariationSettings: '"wght" 200, "wdth" 50, "opsz" 20, "GRAD" 20' },
+        { fontVariationSettings: '"wght" 200, "wdth" 50, "opsz" 20, "GRAD" 20', letterSpacing: (_index, target) => target.hasAttribute('data-services-word') ? '0em' : 'normal' },
         {
           fontVariationSettings: '"wght" 900, "wdth" 100, "opsz" 20, "GRAD" 20',
+          letterSpacing: (_index, target) => target.hasAttribute('data-services-word') ? '0.05em' : 'normal',
           delay: 0.4,
           duration: 0.6,
           stagger: 0.05,
           ease: 'power3.out',
+          onComplete: () => { textAnimationComplete = true; },
           scrollTrigger: { trigger: rows[0], start: 'top 50%' },
         },
       );
+      return () => listeners.forEach((remove) => remove());
     }
   }
 });
 
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.fromTo('[data-reviews-background]',
-    { scaleY: 0, transformOrigin: 'center top' },
+    { clipPath: 'inset(0 0 100% 0)' },
     {
-      scaleY: 1,
+      clipPath: 'inset(0 0 0% 0)',
       duration: 1,
       ease: 'power2.inOut',
       scrollTrigger: { trigger: '#reviews', start: 'top 60%' },
