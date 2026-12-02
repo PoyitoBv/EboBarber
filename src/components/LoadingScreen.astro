@@ -70,17 +70,9 @@
     };
     const heroImage = document.querySelector<HTMLImageElement>('.hero__chair');
     const heroReady = heroImage?.decode().catch(() => undefined) ?? Promise.resolve();
-    const carousel = document.querySelector<HTMLElement>('#work [aria-roledescription="carousel"]');
-    const carouselReady = new Promise<void>((resolve) => {
-      if (!carousel || carousel.dataset.carouselReady === 'true') {
-        resolve();
-        return;
-      }
-      carousel.addEventListener('carousel-ready', () => resolve(), { once: true });
-    });
     const ready = Promise.race([
-      Promise.all([heroReady, carouselReady]),
-      new Promise<void>(resolve => setTimeout(resolve, 15000)),
+      heroReady,
+      new Promise<void>(resolve => setTimeout(resolve, 3000)),
     ]);
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
