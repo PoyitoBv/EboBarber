@@ -1,4 +1,6 @@
 ---
+import Loyalty from './Loyalty.astro';
+
 const servicios = [
   { categoria: 'Haircuts', opciones: [{ nombre: 'Normal hair cut', precio: '£15' }, { nombre: 'Skin fade', precio: '£18' }, { nombre: 'Scissors cut all over', precio: '£16' }, { nombre: 'Clipper cut all over', precio: '£11' }, { nombre: 'Head clean shave with hot towel', precio: '£16' }] },
   { categoria: 'Kids', opciones: [{ nombre: 'Normal hair cut under 12 years', precio: '£12' }, { nombre: 'Skin fade under 15 years', precio: '£15' }] },
@@ -6,9 +8,10 @@ const servicios = [
   { categoria: 'Students', opciones: [{ nombre: 'Hair cut', precio: '£14' }, { nombre: 'Skin fade', precio: '£17' }, { nombre: 'Scissor cut', precio: '£15' }] },
   { categoria: 'Other services', opciones: [{ nombre: 'Full head colour', precio: '£20' }, { nombre: 'Eyebrows', precio: '£5' }, { nombre: 'Ear wax', precio: '£4' }] },
   { categoria: 'Pensioners', opciones: [{ nombre: 'Clipper all over', precio: '£10' }, { nombre: 'Normal cut', precio: '£13' }, { nombre: 'Scissors cut', precio: '£14' }] },
+  { categoria: 'Products', opciones: [{ nombre: 'Hair styling powder', precio: '£10' }, { nombre: 'After shave cream cologne', precio: '£10' }, { nombre: 'After shave cologne spray', precio: '£5' }, { nombre: 'Hair styling spray', precio: '£10' }, { nombre: 'Hair wax', precio: '£6' }] },
 ];
 ---
-<section id="services" aria-labelledby="services-title" class="bg-foreground text-surface">
+<section id="services" aria-labelledby="services-title" class="overflow-x-clip bg-foreground text-surface">
   <h2 id="services-title" class="sr-only">What we do</h2>
   <div class="grid h-screen grid-rows-[minmax(0,1fr)_repeat(4,minmax(0,100px))_minmax(0,1fr)]" aria-hidden="true">
     {Array.from({ length: 6 }, (_, index) => (
@@ -47,7 +50,13 @@ const servicios = [
           </dl>
         </div>
       ))}
+      <div class="relative ml-16 self-center bg-tertiary px-6 py-6 text-xl font-bold leading-tight text-white uppercase md:ml-0 md:px-8 md:py-8 md:text-2xl after:absolute after:inset-y-0 after:left-full after:w-screen after:bg-tertiary after:content-['']">
+        <p>Free with every service.</p>
+        <p>Ear flaming &amp; Nose wax</p>
+      </div>
     </div>
+
+    <Loyalty />
 
     <div class="mx-auto max-w-7xl px-6 py-24 text-center md:px-12 md:pb-40">
       <p class="font-['Roboto_Serif',serif] text-[clamp(3rem,8vw,7rem)] leading-none uppercase [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]">See you when you're ready.</p>

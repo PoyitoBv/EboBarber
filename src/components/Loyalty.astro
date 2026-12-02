@@ -1,0 +1,19 @@
+<section aria-labelledby="loyalty-title" class="bg-foreground text-surface">
+  <div class="mx-auto max-w-7xl px-6 py-24 md:px-12 md:py-32">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="mb-4 text-xs uppercase tracking-widest">A little thank you</p>
+        <h2 id="loyalty-title" class="max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.9]">Six cuts.<br />One on us.</h2>
+      </div>
+      <p class="max-w-xs text-base leading-relaxed">After six haircuts, your seventh is free. Good cuts deserve a little something back.</p>
+    </div>
+
+    <ol aria-label="Six haircuts to earn a free haircut" class="mt-16 grid grid-cols-3 gap-4 sm:grid-cols-6 md:mt-24 md:gap-6">
+      {Array.from({ length: 6 }, (_, index) => (
+        <li class:list={["flex aspect-square items-center justify-center rounded-full font-['Roboto_Serif',serif] text-[clamp(2rem,5vw,4rem)] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]", index === 5 ? 'bg-secondary text-white' : 'border border-surface/60']}>
+          {index === 5 ? 'free' : <><span class="sr-only">Haircut </span>{String(index + 1).padStart(2, '0')}</>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
