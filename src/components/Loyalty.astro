@@ -10,7 +10,7 @@
 
     <ol aria-label="Six haircuts to earn a free haircut" class="mt-16 grid grid-cols-3 gap-4 sm:grid-cols-6 md:mt-24 md:gap-6">
       {Array.from({ length: 6 }, (_, index) => (
-        <li class:list={["relative flex aspect-square items-center justify-center rounded-full font-['Roboto_Serif',serif] text-[clamp(2rem,5vw,4rem)] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]", index < 3 ? 'bg-tertiary text-white' : 'border border-surface/60']}>
+        <li class:list={["relative flex aspect-square items-center justify-center rounded-full font-['Playfair_Display',serif] text-[clamp(2rem,5vw,4rem)] [font-variation-settings:'wght'_900,'wdth'_50,'opsz'_20,'GRAD'_20]", index < 3 ? 'bg-tertiary text-[#171715]' : 'border border-surface/60']}>
           <span class="sr-only">Haircut </span>{String(index + 1).padStart(2, '0')}
           {index < 3 && <img src="/scissors.webp" alt="" width="500" height="250" loading="lazy" decoding="async" class:list={['pointer-events-none absolute w-[145%] max-w-none drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]', ['-left-[25%] top-[20%] -rotate-12', '-left-[17%] top-[35%] rotate-12', '-left-[22%] top-[27%] -rotate-[25deg]'][index]]} />}
         </li>

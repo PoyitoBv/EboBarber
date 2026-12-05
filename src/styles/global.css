@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Serif:GRAD,opsz,wdth,wght@-50..100,8..144,50..150,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-primary: #FFD166;
-  --color-secondary: #742D40;
-  --color-tertiary: #294B60;
+  --font-serif: "Playfair Display", serif;
+  --color-primary: #D9B22F;
+  --color-secondary: #A98723;
+  --color-tertiary: #D9B22F;
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-foreground-variant: var(--foreground-variant);
@@ -13,16 +14,16 @@
 }
 
 :root {
-  --surface: #F5F1E8;
-  --foreground: #211F1C;
+  --surface: #F4F0E8;
+  --foreground: #171715;
   --foreground-variant: #716B64;
   --divider: #DED8CE;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface: #211F1C;
-    --foreground: #F5F1E8;
+    --surface: #171715;
+    --foreground: #F4F0E8;
     --foreground-variant: #DED8CE;
     --divider: #716B64;
   }
@@ -33,7 +34,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Roboto Serif', serif;
+  font-family: 'Playfair Display', serif;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 20, 'GRAD' 20;
