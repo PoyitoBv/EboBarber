@@ -7,37 +7,26 @@ import Title from './widgets/Title.astro';
       <div data-reveal>
         <Title id="location-title" class="display-title">See you here</Title>
         <address data-reveal-item>
-          <a href="https://www.google.com/maps/place/Ebo+barber/@55.9251682,-3.245622,15z/data=!4m15!1m8!3m7!1s0x4887c7006340021b:0x1bac523aa5d811c!2sEbo+barber!8m2!3d55.9252326!4d-3.2458262!10e5!16s%2Fg%2F11zb1bqv2x!3m5!1s0x4887c7006340021b:0x1bac523aa5d811c!8m2!3d55.9252326!4d-3.2458262!16s%2Fg%2F11zb1bqv2x?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">130a Slateford Rd<br />Edinburgh EH14 1LR <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=280+Leith+Walk%2C+Edinburgh%2C+EH6+5BX" target="_blank" rel="noopener noreferrer">280 Leith Walk<br />Edinburgh EH6 5BX <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
         </address>
-        <p class="kicker" data-reveal-item>Free parking</p>
       </div>
 
       <div class="location__details" data-reveal>
         <div class="location__hours" data-reveal-item>
           <h3>Opening hours</h3>
           <dl>
-            <div><dt>Monday to Thursday</dt><dd>09:00–18:00</dd></div>
+            <div><dt>Monday to Thursday</dt><dd>09:00–19:00</dd></div>
             <div><dt>Friday</dt><dd>09:00–19:00</dd></div>
-            <div><dt>Saturday</dt><dd>09:00–18:00</dd></div>
-            <div><dt>Sunday</dt><dd>11:00–17:00</dd></div>
+            <div><dt>Saturday</dt><dd>09:00–19:00</dd></div>
+            <div><dt>Sunday</dt><dd>10:00–17:00</dd></div>
           </dl>
-        </div>
-        <div class="location__contact" data-reveal-item>
-          <div>
-            <h3>Phone</h3>
-            <a href="tel:07460648606">07460 648 606</a>
-          </div>
-          <div>
-            <h3>Social media</h3>
-            <p><a href="https://www.instagram.com/ebo93551/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=61589443441410" target="_blank" rel="noopener noreferrer">Facebook</a></p>
-          </div>
         </div>
       </div>
     </div>
 
-    <figure data-reveal>
+    <!-- <figure data-reveal>
       <img src="/local.webp" alt="Ebo Barber shopfront on Slateford Road" width="1086" height="1448" loading="lazy" decoding="async" />
-    </figure>
+    </figure> -->
   </div>
 </section>
 
@@ -49,7 +38,7 @@ import Title from './widgets/Title.astro';
 
   .location__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.76fr);
+    grid-template-columns: 1fr;
     gap: clamp(2.25rem, 8vw, 9rem);
     align-items: center;
   }
@@ -80,7 +69,7 @@ import Title from './widgets/Title.astro';
   .location__details {
     display: grid;
     gap: 1.3rem;
-    margin-top: clamp(1.65rem, 4vw, 3rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
   }
 
   h3 {
@@ -113,20 +102,6 @@ import Title from './widgets/Title.astro';
     color: var(--color-foreground);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-
-  .location__contact,
-  .location__contact p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem clamp(0.8rem, 2.75vw, 2.4rem);
-  }
-
-  .location__contact a {
-    font-size: 0.9rem;
-    text-decoration: underline;
-    text-decoration-color: #9d8266;
-    text-underline-offset: 0.24em;
   }
 
   figure {

@@ -1,5 +1,6 @@
 ---
 import Title from './widgets/Title.astro';
+import BookButton from './widgets/BookButton.astro';
 const servicios = [
   { categoria: 'Services', opciones: [
     { nombre: 'Normal haircut', precio: '£16' },
@@ -42,6 +43,10 @@ const servicios = [
 <section id="services" class="services section-pad" aria-labelledby="services-title">
   <div class="wrap services__layout">
     <div class="services__stage">
+    <div class="services__cover" aria-hidden="true">
+      <div class="services__cover-half services__cover-half--left"><span class="services__cover-line"></span><p class="services__cover-word">Our</p></div>
+      <div class="services__cover-half services__cover-half--right"><span class="services__cover-line"></span><p class="services__cover-word">Services</p></div>
+    </div>
     <div class="services__head">
       <div data-reveal>
         <p class="kicker" data-reveal-item>Our services</p>
@@ -67,33 +72,23 @@ const servicios = [
           </dl>
         </div>
       ))}
-      <div class="services__offer" data-reveal>
-        <div class="services__offer-copy" data-reveal-item>
-          <p class="kicker">The complete treatment</p>
-          <h3>Full Service <span>£38</span></h3>
-          <p>Haircut, beard trim, face mask, waxing, hot towel and face steamer.</p>
-        </div>
-      </div>
     </div>
     <div class="services__progress" aria-hidden="true"><span></span></div>
     <div class="services__booking">
-      <a href="https://mos-sharp-style-barber.co.uk/book">Booking <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+      <BookButton mode="expanded" label="Booking" />
       <p>Walk-ins always welcome</p>
     </div>
     </div>
 
-    <div class="services__welcome" data-reveal>
-      <p data-reveal-item>See you when you're ready.</p>
-      <p data-reveal-item>No appointment needed.</p>
-    </div>
   </div>
 </section>
 
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
 
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
   const media = gsap.matchMedia();
 
   media.add('(max-width: 760px) and (prefers-reduced-motion: no-preference)', () => {
@@ -101,8 +96,10 @@ const servicios = [
     if (!stage) return;
 
     stage.classList.add('services__stage--animated');
-    const panels = Array.from(stage.querySelectorAll<HTMLElement>('.services__category:not(.services__category--full), .services__offer'));
+    const section = stage.closest<HTMLElement>('.services');
+    const panels = Array.from(stage.querySelectorAll<HTMLElement>('.services__category:not(.services__category--full)'));
     const progress = stage.querySelector<HTMLElement>('.services__progress span');
+    if (!section) return;
 
     // Keep every price reachable when the viewport is too short for a panel.
     if (stage.offsetHeight > window.innerHeight) {
@@ -110,13 +107,24 @@ const servicios = [
       return;
     }
 
-    gsap.set(panels.slice(1), { autoAlpha: 0, y: 12 });
+    const splits = panels.map((panel) =>
+      Array.from(panel.querySelectorAll<HTMLElement>('h3, dt, dd')).map((text) =>
+        SplitText.create(text, { type: 'lines', mask: 'lines' }),
+      ),
+    );
+    const lines = splits.map((group) => group.flatMap((split) => split.lines));
+    const cover = stage.querySelector<HTMLElement>('.services__cover');
+    const coverLeft = stage.querySelector<HTMLElement>('.services__cover-half--left');
+    const coverRight = stage.querySelector<HTMLElement>('.services__cover-half--right');
+    section.classList.add('services--animated');
+    gsap.set(panels.slice(1), { autoAlpha: 0 });
+    gsap.set(lines.slice(1).flat(), { yPercent: 100 });
     gsap.set(progress, { scaleY: 0, transformOrigin: 'top' });
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: stage,
         start: 'top top',
-        end: () => `+=${window.innerHeight * panels.length * 0.75}`,
+        end: () => `+=${window.innerHeight * (panels.length + 1) * 0.75}`,
         pin: true,
         scrub: true,
         invalidateOnRefresh: true,
@@ -124,15 +132,57 @@ const servicios = [
       },
     });
 
+    const opening = gsap.timeline({
+      scrollTrigger: { trigger: stage, start: 'top top', toggleActions: 'play none none reverse' },
+    });
+    opening.to(coverLeft, { xPercent: -100, duration: 0.7, ease: 'power2.inOut' });
+    opening.to(coverRight, { xPercent: 100, duration: 0.7, ease: 'power2.inOut' }, '<');
+    opening.set(cover, { autoAlpha: 0 });
+
     panels.forEach((panel, index) => {
       timeline.to({}, { duration: 1 });
       if (panels[index + 1]) {
-        timeline.to(panel, { autoAlpha: 0, y: -12, duration: 0.2 });
-        timeline.to(panels[index + 1], { autoAlpha: 1, y: 0, duration: 0.2 }, '<');
+        timeline.to(lines[index], { yPercent: -100, duration: 0.3, stagger: 0.01, ease: 'power2.inOut' });
+        timeline.to(panel, { autoAlpha: 0, duration: 0.15 }, '<0.15');
+        timeline.to(panels[index + 1], { autoAlpha: 1, duration: 0.15 }, '<');
+        timeline.to(lines[index + 1], { yPercent: 0, duration: 0.3, stagger: 0.01, ease: 'power2.inOut' }, '<');
       }
     });
 
-    return () => stage.classList.remove('services__stage--animated');
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      gsap.matchMediaRefresh();
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      splits.flat().forEach((split) => split.revert());
+      stage.classList.remove('services__stage--animated');
+      section.classList.remove('services--animated');
+    };
+  });
+
+  media.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
+    const stage = document.querySelector<HTMLElement>('.services__stage');
+    const section = stage?.closest<HTMLElement>('.services');
+    if (!stage || !section) return;
+
+    const cover = stage.querySelector<HTMLElement>('.services__cover');
+    const left = stage.querySelector<HTMLElement>('.services__cover-half--left');
+    const right = stage.querySelector<HTMLElement>('.services__cover-half--right');
+    section.classList.add('services--desktop-opening');
+
+    const opening = gsap.timeline({
+      scrollTrigger: { trigger: stage, start: 'top top', toggleActions: 'play none none reverse' },
+    });
+    opening.to(left, { xPercent: -100, duration: 0.7, ease: 'power2.inOut' });
+    opening.to(right, { xPercent: 100, duration: 0.7, ease: 'power2.inOut' }, '<');
+    opening.set(cover, { autoAlpha: 0 });
+
+    return () => section.classList.remove('services--desktop-opening');
   });
 </script>
 
@@ -143,6 +193,7 @@ const servicios = [
     color-scheme: light;
     background: var(--color-secondary);
     color: #262018;
+    padding-bottom: max(40px, var(--section-space));
   }
 
   .services__layout {
@@ -166,7 +217,7 @@ const servicios = [
   h2 { margin-top: 0.65rem; }
 
   .services__category--part { display: none; }
-  .services__progress, .services__booking { display: none; }
+  .services__progress, .services__booking, .services__cover { display: none; }
 
   .services__category {
     padding-block: 1.65rem 2.15rem;
@@ -185,7 +236,7 @@ const servicios = [
     padding-block: 0.55rem;
   }
 
-  dl > div + div { border-top: 1px solid #dcd0bd; }
+  dl > div + div { border-top: 1px solid var(--services-row-divider, #dcd0bd); }
 
   dd {
     color: #65441d;
@@ -193,54 +244,64 @@ const servicios = [
     font-variant-numeric: tabular-nums;
   }
 
-  .services__offer {
-    display: flex;
-    grid-column: 1 / -1;
-    align-items: center;
-    margin-block: 1.65rem;
-    padding: clamp(1rem, 3vw, 2.5rem);
-    background: #2b2119;
-    color: var(--color-foreground);
-  }
+  @media (min-width: 761px) {
+    .services--desktop-opening { padding-top: 0; background: #fff; }
+    .services--desktop-opening .services__stage {
+      position: relative;
+      padding-top: var(--section-space);
+    }
 
-  .services__offer-copy { width: 100%; }
-  .services__offer-copy .kicker { color: #d4b27b; }
+    .services--desktop-opening .services__cover {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 50%;
+      width: 100vw;
+      height: max(200svh, 100%);
+      translate: -50% 0;
+      display: flex;
+      overflow: clip;
+      pointer-events: none;
+    }
 
-  .services__offer-copy h3 {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-block: 0.7rem;
-    color: #f8f3e9;
-  }
-
-  .services__offer-copy h3 span {
-    color: #d4b27b;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .services__offer-copy p:last-child { line-height: 1.5; }
-
-  .services__welcome {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: 0.75rem;
-    margin-top: clamp(2.5rem, 6vw, 5rem);
-    text-align: center;
-  }
-
-  .services__welcome p:first-child {
-    font-family: var(--serif);
-    font-size: clamp(1.65rem, 4.8vw, 4.5rem);
-    letter-spacing: -0.055em;
-    line-height: 1.1;
+    .services__cover-half { position: relative; width: 50%; height: 100%; background: var(--color-surface); }
+    .services__cover-line { position: absolute; top: 0; width: 1px; height: 100%; background: var(--color-primary); }
+    .services__cover-half--left .services__cover-line { right: 0; }
+    .services__cover-half--right .services__cover-line { left: 0; }
+    .services__cover-word {
+      position: sticky;
+      top: calc(50svh - 0.5em);
+      width: max-content;
+      color: var(--color-foreground);
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .services__cover-half--left .services__cover-word { margin-left: auto; margin-right: 0.75rem; }
+    .services__cover-half--right .services__cover-word { margin-left: 0.75rem; }
   }
 
   @media (max-width: 760px) {
+    .services--animated { padding-top: 0; background: #fff; }
     .services__stage { position: relative; grid-template-columns: 1fr; }
-    .services__head { position: static; }
+    .services__head { position: static; text-align: center; }
+    .services__head :global(.title__line) { margin-inline: auto; }
     .services__category { border-bottom: 0; }
-    .services__offer { margin-bottom: 0; }
+
+    .services__head::after,
+    .services__booking::before {
+      display: block;
+      width: 4rem;
+      height: 5px;
+      margin-inline: auto;
+      background:
+        radial-gradient(circle, #b18b53 2px, transparent 2.5px) center / 5px 5px no-repeat,
+        linear-gradient(#b18b53, #b18b53) left center / calc(50% - 6px) 1px no-repeat,
+        linear-gradient(#b18b53, #b18b53) right center / calc(50% - 6px) 1px no-repeat;
+      content: '';
+    }
 
     .services__booking {
       display: grid;
@@ -249,31 +310,63 @@ const servicios = [
       text-align: center;
     }
 
-    .services__booking a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      min-height: 3.25rem;
-      background: #2b2119;
-      color: var(--color-foreground);
-      font-weight: 700;
-    }
-
     .services__booking p { font-size: 0.8rem; }
+    .services__booking::before { margin-bottom: 0.75rem; }
 
     .services__stage--animated {
       min-height: 100svh;
       grid-template-rows: auto 1fr auto;
       align-content: stretch;
-      padding-block: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
+      padding-block: max(clamp(3rem, 8svh, 5rem), env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
     }
+
+    .services__stage--animated .services__cover {
+      position: absolute;
+      z-index: 2;
+      inset: 0 calc(-1 * var(--gutter));
+      display: flex;
+      overflow: clip;
+      pointer-events: none;
+    }
+
+    .services__cover-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background: var(--color-surface);
+    }
+
+    .services__cover-line {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background: var(--color-primary);
+    }
+
+    .services__cover-half--left .services__cover-line { right: 0; }
+    .services__cover-half--right .services__cover-line { left: 0; }
+
+    .services__cover-word {
+      position: sticky;
+      top: calc(50svh - 0.5em);
+      width: max-content;
+      color: var(--color-foreground);
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .services__cover-half--left .services__cover-word { margin-left: auto; margin-right: 0.75rem; }
+    .services__cover-half--right .services__cover-word { margin-left: 0.75rem; }
 
     .services__stage--animated .services__menu {
       display: grid;
       align-self: center;
       margin-top: 2rem;
-      padding-right: 1rem;
+      padding-right: clamp(3rem, 10vw, 4rem);
     }
     .services__stage--animated .services__menu > * { grid-area: 1 / 1; }
     .services__stage--animated .services__category--full { display: none; }
@@ -281,12 +374,13 @@ const servicios = [
 
     .services__stage--animated .services__progress {
       position: absolute;
-      top: 25%;
+      top: 50%;
       right: 0;
-      bottom: 25%;
       display: block;
       width: 2px;
+      height: 200px;
       background: var(--color-divider);
+      transform: translateY(-50%);
     }
 
     .services__progress span {

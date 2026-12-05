@@ -5,6 +5,13 @@ import BookButton from './widgets/BookButton.astro';
 <section id="hero" class="hero wrap" aria-labelledby="hero-title">
   <div class="hero__caption">
     <p>Est. 2026</p>
+    <p class="hero__brand">MO'S SHARP STYLE Barber</p>
+    <svg class="hero__logo" viewBox="0 0 256 256" role="img" aria-label="MO'S SHARP STYLE Barber">
+      <mask id="hero-logo-mask" mask-type="luminance">
+        <image href="/logo.webp" width="256" height="256" />
+      </mask>
+      <image href="/logo.webp" width="256" height="256" mask="url(#hero-logo-mask)" />
+    </svg>
     <a href="https://mos-sharp-style-barber.co.uk/book">Book now <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
   </div>
   <div class="hero__main">
@@ -114,8 +121,8 @@ import BookButton from './widgets/BookButton.astro';
   }
 
   .hero__caption {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 0.75rem;
     margin-top: 1.5rem;
@@ -128,7 +135,14 @@ import BookButton from './widgets/BookButton.astro';
     text-transform: uppercase;
   }
 
+  .hero__brand { text-align: center; }
+  .hero__logo { display: none; width: 3rem; height: auto; }
+  .hero__caption a { justify-self: end; }
+
   @media (max-width: 680px) {
+    .hero__brand { display: none; }
+    .hero__logo { display: block; }
+
     .hero::before {
       top: 5rem;
       background-image: url('/heroVer.webp');

@@ -13,71 +13,91 @@ const estilos = [
 <section id="work" class="work section-pad" aria-labelledby="work-title">
   <div class="wrap">
     <div class="work__head" data-reveal>
-      <Title id="work-title" class="display-title">Some heads<br /> we've turned.</Title>
-      <p data-reveal-item>Some like it classic, others like to experiment. Whatever your style, the best haircut is the one that feels like you.</p>
+      <div>
+        <p class="kicker" data-reveal-item>THE GALLERY</p>
+        <Title id="work-title" class="display-title">Style, in its finest form.</Title>
+      </div>
+      <p data-reveal-item>A collection of looks shaped by skill, care and individual expression.</p>
     </div>
-
+  </div>
+  <div class="work__gallery">
     <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos" data-lenis-prevent-horizontal>
-      {estilos.map(({ imagen, width, alt }) => (
-        <li>
-          <img src={imagen} alt={alt} width={width} height="1200" loading="lazy" decoding="async" />
+      {estilos.map(({ imagen, width, alt }, index) => (
+        <li class={`work__frame work__frame--${index % 4 + 1}`}>
+          <img class="work__photo" src={imagen} alt={alt} width={width} height="1200" loading="lazy" decoding="async" />
+          <img class="work__frame-image" src={`/marcos/marco${index % 4 + 1}-optimizado.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
 
-    <div class="work__controls" data-work-controls hidden>
-      <button class="icon-button" type="button" aria-label="Previous photo" aria-controls="work-photos" aria-disabled="true" data-work-prev><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span></button>
-      <button class="icon-button" type="button" aria-label="Next photo" aria-controls="work-photos" data-work-next><span class="arrow-icon" aria-hidden="true"></span></button>
-    </div>
   </div>
 </section>
 
 <script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
   const photos = document.querySelector<HTMLElement>('#work-photos');
-  const controls = document.querySelector<HTMLElement>('[data-work-controls]');
-  const previous = controls?.querySelector<HTMLButtonElement>('[data-work-prev]');
-  const next = controls?.querySelector<HTMLButtonElement>('[data-work-next]');
+  const gallery = document.querySelector<HTMLElement>('.work__gallery');
 
-  if (photos && controls && previous && next) {
-    const cards = Array.from(photos.children);
-
-    function updateControls() {
-      if (!photos || !previous || !next) return;
-      previous.setAttribute('aria-disabled', String(photos.scrollLeft <= 1));
-      next.setAttribute('aria-disabled', String(photos.scrollLeft >= photos.scrollWidth - photos.clientWidth - 1));
-    }
-
-    function move(direction: number) {
-      if (!photos || cards.length < 2) return;
-      const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-      photos.scrollBy({ left: step * direction });
-    }
-
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    photos.addEventListener('scroll', updateControls, { passive: true });
-    new ResizeObserver(updateControls).observe(photos);
-    controls.hidden = false;
-    updateControls();
+  if (photos && gallery) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      photos.classList.add('work__photos--animated');
+      gallery.classList.add('work__gallery--animated');
+      const distance = () => Math.max(0, photos.scrollWidth - gallery.clientWidth);
+      if (CSS.supports('animation-timeline: view()')) {
+        const updateDistance = () => gallery.style.setProperty('--gallery-distance', `${distance()}px`);
+        updateDistance();
+        gallery.classList.add('work__gallery--native');
+        const observer = new ResizeObserver(updateDistance);
+        observer.observe(gallery);
+        observer.observe(photos);
+        return () => {
+          observer.disconnect();
+          gallery.classList.remove('work__gallery--native', 'work__gallery--animated');
+          gallery.style.removeProperty('--gallery-distance');
+          photos.classList.remove('work__photos--animated');
+        };
+      }
+      const animation = gsap.timeline({
+        scrollTrigger: {
+          trigger: gallery,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+      animation.to(photos, { x: () => -distance(), ease: 'none', autoRound: false }, 0);
+      animation.fromTo(photos.children,
+        { x: (index: number) => index % 2 === 0 ? 48 : -48 },
+        { x: (index: number) => index % 2 === 0 ? -48 : 48, ease: 'none', autoRound: false },
+        0,
+      );
+      return () => {
+        photos.classList.remove('work__photos--animated');
+        gallery.classList.remove('work__gallery--animated');
+      };
+    });
+    Promise.all(Array.from(photos.querySelectorAll('img'), (image) => image.decode().catch(() => {})))
+      .then(() => ScrollTrigger.refresh());
   }
 </script>
 
 <style>
   .work__head {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 1.25rem 4rem;
+    gap: 1.25rem;
     margin-bottom: clamp(1.75rem, 4.5vw, 4rem);
   }
 
-  h2 {
-    color: var(--color-primary);
+  :global(#work-title) {
+    color: #fff;
     text-wrap: initial;
   }
 
-  .work__head p {
-    max-width: 30ch;
+  .work__head > p {
     margin-bottom: 0.2rem;
     color: var(--color-foreground-variant);
   }
@@ -85,46 +105,92 @@ const estilos = [
   .work__photos {
     --photo-gap: clamp(0.75rem, 2vw, 1.75rem);
     display: grid;
-    grid-auto-columns: calc((100% - 2 * var(--photo-gap)) / 3);
+    grid-auto-columns: calc((90% - 3 * var(--photo-gap)) / 4);
     grid-auto-flow: column;
     gap: var(--photo-gap);
     overflow-x: auto;
-    padding-bottom: 0.9rem;
+    padding: 1rem 0 2.5rem;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
 
   .work__photos::-webkit-scrollbar { display: none; }
 
-  li {
-    position: relative;
-    overflow: hidden;
-    scroll-snap-align: start;
-    align-self: start;
-    border: 1px solid var(--color-divider);
-    background: #26201a;
+  .work__gallery--animated { overflow: hidden; }
+
+  .work__photos--animated {
+    width: max-content;
+    grid-auto-columns: calc((90vw - 3 * var(--photo-gap)) / 4);
+    overflow: visible;
+    padding-left: 100vw;
+    scroll-snap-type: none;
+    will-change: transform;
   }
 
-  li:nth-child(3n + 2) { margin-top: clamp(1rem, 3vw, 2.5rem); }
+  .work__photos--animated li { will-change: transform; }
 
-  img {
+  .work__gallery--native { view-timeline: --gallery block; }
+
+  .work__gallery--native .work__photos {
+    animation: gallery-slide 1ms linear both;
+    animation-timeline: --gallery;
+    animation-range: entry 0% exit 100%;
+  }
+
+  .work__gallery--native li {
+    animation: gallery-parallax 1ms linear both;
+    animation-timeline: --gallery;
+    animation-range: entry 0% exit 100%;
+  }
+
+  .work__gallery--native li:nth-child(even) { animation-name: gallery-parallax-reverse; }
+
+  @keyframes gallery-slide {
+    to { transform: translateX(calc(-1 * var(--gallery-distance, 0px))); }
+  }
+
+  @keyframes gallery-parallax {
+    from { transform: translateX(48px); }
+    to { transform: translateX(-48px); }
+  }
+
+  @keyframes gallery-parallax-reverse {
+    from { transform: translateX(-48px); }
+    to { transform: translateX(48px); }
+  }
+
+  li {
+    position: relative;
+    scroll-snap-align: start;
+    align-self: start;
+  }
+
+  li:nth-child(4n + 1), li:nth-child(7n + 3) { width: 78%; justify-self: center; }
+
+  li:nth-child(even) { margin-top: clamp(2.5rem, 6vw, 5rem); }
+
+  .work__frame-image {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 4.6;
+    position: relative;
+    pointer-events: none;
+  }
+
+  .work__photo {
+    position: absolute;
     object-fit: cover;
+    box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.4);
   }
 
-  .work__controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.65rem;
-    margin-top: 1.25rem;
-  }
-
+  .work__frame--1 .work__photo { left: 16%; top: 17%; width: 68%; height: 63%; }
+  .work__frame--2 .work__photo { left: 18%; top: 17%; width: 63%; height: 65%; border-radius: 50%; }
+  .work__frame--3 .work__photo { left: 14%; top: 12%; width: 72%; height: 76%; }
+  .work__frame--4 .work__photo { left: 20%; top: 23%; width: 60%; height: 55%; }
 
   @media (max-width: 680px) {
-    .work__head { grid-template-columns: 1fr; }
-    .work__photos { grid-auto-columns: 76%; }
+    .work__photos { grid-auto-columns: 53%; }
+    .work__photos--animated { grid-auto-columns: 53vw; }
+    .work__photos--animated li { will-change: auto; }
   }
 </style>

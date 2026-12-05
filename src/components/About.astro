@@ -1,23 +1,52 @@
 ---
 import Title from './widgets/Title.astro';
+import BookButton from './widgets/BookButton.astro';
 ---
 <section id="about" class="about" aria-labelledby="about-title">
-  <img class="about__corner about__corner--top-left" src="/gold_corner.jpg" alt="" aria-hidden="true" />
-  <img class="about__corner about__corner--top-right" src="/gold_corner.jpg" alt="" aria-hidden="true" />
-  <img class="about__corner about__corner--bottom-left" src="/gold_corner.jpg" alt="" aria-hidden="true" />
-  <img class="about__corner about__corner--bottom-right" src="/gold_corner.jpg" alt="" aria-hidden="true" />
-  <div class="about__grid wrap section-pad">
-    <div class="about__identity" data-reveal>
-      <p class="kicker" data-reveal-item>Meet your barber</p>
-      <p class="about__name" data-reveal-item>EBO</p>
-      <p class="about__years" data-reveal-item>15 years<br />as a professional</p>
-    </div>
+  <img class="about__corner about__corner--top-left" src="/gold_corner.webp" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--top-right" src="/gold_corner.webp" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--bottom-left" src="/gold_corner.webp" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--bottom-right" src="/gold_corner.webp" alt="" aria-hidden="true" />
+  <div class="wrap section-pad">
     <div class="about__story" data-reveal>
-      <Title id="about-title">It's not just about how you look.<br /><em>It's about how you feel.</em></Title>
-      <p data-reveal-item>There’s something about a fresh haircut that changes the way you carry yourself. A little more confidence, a better mood, a fresh start. That’s what barbering is all about for me.</p>
+      <p class="kicker" data-reveal-item>Our signature service</p>
+      <Title id="about-title">The Full Treatment — £38</Title>
+      <div class="about__details">
+        <p class="about__copy">The finest of our craft, brought together in one exceptional grooming experience.</p>
+        <p class="about__copy">Haircut, beard trim, face mask, waxing, hot towel and facial steam.</p>
+        <div class="about__booking"><BookButton /></div>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const card = document.querySelector<HTMLElement>('.about');
+  const details = card?.querySelector<HTMLElement>('.about__details');
+
+  if (card && details) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.set(details, { height: 0, autoAlpha: 0, overflow: 'hidden' });
+      gsap.to(details, {
+        height: 'auto',
+        autoAlpha: 1,
+        duration: 0.8,
+        ease: 'power2.inOut',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 60%',
+          once: true,
+        },
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+    });
+  }
+</script>
 
 <style>
   .about {
@@ -27,16 +56,15 @@ import Title from './widgets/Title.astro';
     margin-inline: var(--gutter);
     margin-top: var(--gutter);
     border: 1px solid var(--color-divider);
-    border-radius: 1rem;
     background: #201a15;
   }
 
   .about__corner {
     position: absolute;
-    width: clamp(3.5rem, 7vw, 6rem);
+    width: clamp(2.75rem, 5vw, 4.5rem);
     pointer-events: none;
     mix-blend-mode: screen;
-    filter: invert(1) sepia(1) saturate(4) hue-rotate(350deg) brightness(1);
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg) brightness(1.3);
   }
 
   .about__corner--top-left { top: 1rem; left: 1rem; transform: scaleY(-1); }
@@ -44,51 +72,26 @@ import Title from './widgets/Title.astro';
   .about__corner--bottom-left { bottom: 1rem; left: 1rem; }
   .about__corner--bottom-right { bottom: 1rem; right: 1rem; transform: scaleX(-1); }
 
-  .about__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: clamp(2.5rem, 9vw, 9rem);
-    align-items: center;
-  }
-
-  .about__identity {
-    display: grid;
-    gap: clamp(0.75rem, 1.6vw, 1.35rem);
-    padding-block: 1.25rem;
-    border-block: 1px solid #574333;
-  }
-
-  .about__name {
-    color: var(--color-primary);
-    font-family: var(--serif);
-    font-size: clamp(4.75rem, 13.4vw, 13.5rem);
-    font-weight: 430;
-    letter-spacing: -0.085em;
-    line-height: 0.88;
-  }
-
-  .about__years {
-    justify-self: end;
-    color: var(--color-foreground-variant);
-    font-size: 0.8rem;
-    text-align: right;
-  }
-
   h2 {
     font-size: clamp(2.1rem, 4.35vw, 4.8rem);
     line-height: 1.1;
   }
 
-  em { color: var(--color-primary); }
+  .about__story :global(h2) { margin-top: 0.75rem; }
 
-  .about__story p {
+  .about__copy {
     max-width: 42ch;
     margin-top: 1.55rem;
     color: var(--color-foreground-variant);
   }
 
+  .about__booking { margin-top: 2rem; }
+
   @media (max-width: 680px) {
-    .about__grid { grid-template-columns: 1fr; }
-    .about__name { font-size: clamp(5rem, 24vw, 9rem); }
+    .about { margin-top: calc(2.5rem + 24px); margin-bottom: 24px; }
+    .about__corner--top-left { top: 0.5rem; left: 0.5rem; }
+    .about__corner--top-right { top: 0.5rem; right: 0.5rem; }
+    .about__corner--bottom-left { bottom: 0.5rem; left: 0.5rem; }
+    .about__corner--bottom-right { bottom: 0.5rem; right: 0.5rem; }
   }
 </style>

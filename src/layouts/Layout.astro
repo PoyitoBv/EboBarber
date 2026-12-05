@@ -7,13 +7,13 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const description = 'Ebo Barber in Edinburgh offers haircuts, skin fades and beard grooming. Walk-ins are welcome at 130a Slateford Road.';
+const description = "MO'S SHARP STYLE Barber in Edinburgh offers haircuts, skin fades and beard grooming. Walk-ins are welcome at 130a Slateford Road.";
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const socialImage = Astro.site ? new URL('/chair.webp', Astro.site) : undefined;
 const business = {
   '@context': 'https://schema.org',
   '@type': 'BarberShop',
-  name: 'Ebo Barber',
+  name: "MO'S SHARP STYLE Barber",
   ...(canonical && { url: canonical.href }),
   address: {
     '@type': 'PostalAddress',
@@ -54,9 +54,23 @@ const business = {
     <slot />
     <script>
       import Lenis from 'lenis';
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
       import '../scripts/scroll';
 
-      new Lenis({ autoRaf: true, overscroll: false });
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+      const lenis = new Lenis({ autoRaf: false, overscroll: false });
+      document.querySelectorAll<HTMLAnchorElement>('.site-footer a[href="#hero"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          lenis.scrollTo('top');
+        });
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
     </script>
   </body>
 </html>

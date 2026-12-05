@@ -6,10 +6,15 @@ interface Props {
 const { mode = 'compact' } = Astro.props;
 ---
 
-<a class:list={['logo', `logo--${mode}`]} href="#hero" aria-label="Ebo Barber, back to top">
-  <span aria-hidden="true">EBO</span>
+<a class:list={['logo', `logo--${mode}`]} href="#hero" aria-label={mode === 'large' ? "MO'S SHARP STYLE Barber, back to top" : 'Ebo Barber, back to top'}>
+  <span aria-hidden="true">{mode === 'large' ? "MO'S SHARP STYLE" : 'EBO'}</span>
   {mode === 'large'
-    ? <img src="/logo.webp" alt="" width="480" height="487" loading="lazy" decoding="async" />
+    ? <svg viewBox="0 0 256 256" aria-hidden="true">
+        <mask id="footer-logo-mask" mask-type="luminance">
+          <image href="/logo.webp" width="256" height="256" />
+        </mask>
+        <image href="/logo.webp" width="256" height="256" mask="url(#footer-logo-mask)" />
+      </svg>
     : <span class="logo__star" aria-hidden="true">★</span>}
   <span aria-hidden="true">BARBER</span>
 </a>
@@ -39,13 +44,15 @@ const { mode = 'compact' } = Astro.props;
   .logo--large {
     gap: 0.38em;
     color: var(--color-primary);
-    font-size: clamp(1.45rem, 6.75vw, 6.5rem);
+    font-size: clamp(0.9rem, 4vw, 4rem);
     font-weight: 450;
     letter-spacing: -0.055em;
   }
 
-  .logo--large img {
+  .logo--large svg {
     width: clamp(2.5rem, 7.25vw, 7rem);
     height: auto;
   }
+
+  .logo--large > span:first-child { word-spacing: 0.5em; }
 </style>
