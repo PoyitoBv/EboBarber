@@ -2,12 +2,35 @@
 import Logo from './widgets/Logo.astro';
 ---
 
-<footer class="bg-[#171715] text-stone-100">
-  <Logo mode="large" />
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-10 md:px-12">
-    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-stone-200">
-      <a href="#hero" data-back-to-top class="hover:underline">Back to top ↑</a>
-    </nav>
-    <p class="text-sm text-stone-200">Made by <a href="https://hazloya.com" target="_blank" rel="noopener noreferrer">HazloYa</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__brand" data-reveal>
+      <Logo mode="large" />
+    </div>
+    <div class="site-footer__details">
+      <nav aria-label="Footer navigation"><a href="#hero">Back to top <span class="arrow-icon arrow-icon--up" aria-hidden="true"></span></a></nav>
+      <p>Made by <a href="https://hazloya.com" target="_blank" rel="noopener noreferrer">HazloYa</a></p>
+    </div>
   </div>
 </footer>
+
+<style>
+  .site-footer__brand {
+    display: grid;
+    justify-items: center;
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .site-footer__details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.7rem 1.5rem;
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--color-divider);
+    color: var(--color-foreground-variant);
+    font-size: 0.8rem;
+  }
+
+  .site-footer__details a:hover { color: var(--color-primary); }
+</style>

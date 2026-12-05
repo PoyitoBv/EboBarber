@@ -1,37 +1,131 @@
 ---
-import Carousel from './widgets/carousel.astro';
-
 const estilos = [
-  { imagen: '/photos/haircut-1.webp', alt: 'Side view of a short brown haircut with a skin fade' },
-  { imagen: '/photos/haircut-2.webp', alt: 'Dark textured haircut with faded sides' },
-  { imagen: '/photos/haircut-3.webp', alt: 'Back and side view of a dark tapered haircut' },
-  { imagen: '/photos/haircut-4.webp', alt: 'Side view of a fade with longer dark hair on top' },
-  { imagen: '/photos/haircut-5.webp', alt: 'Back view of a short brown haircut with faded sides' },
-  { imagen: '/photos/haircut-6.webp', alt: 'Dark fade haircut with two shaved lines on the side' },
-  { imagen: '/photos/haircut-7.webp', alt: 'Back and side view of a blond haircut with a skin fade' },
+  { imagen: '/photos/haircut-1.webp', width: 992, alt: 'Side view of a short brown haircut with a skin fade' },
+  { imagen: '/photos/haircut-2.webp', width: 930, alt: 'Dark textured haircut with faded sides' },
+  { imagen: '/photos/haircut-3.webp', width: 903, alt: 'Back and side view of a dark tapered haircut' },
+  { imagen: '/photos/haircut-4.webp', width: 793, alt: 'Side view of a fade with longer dark hair on top' },
+  { imagen: '/photos/haircut-5.webp', width: 904, alt: 'Back view of a short brown haircut with faded sides' },
+  { imagen: '/photos/haircut-6.webp', width: 900, alt: 'Dark fade haircut with two shaved lines on the side' },
+  { imagen: '/photos/haircut-7.webp', width: 900, alt: 'Back and side view of a blond haircut with a skin fade' },
 ];
 ---
-<div class="bg-[#171715]">
-<section id="work" data-carousel-progress="0" aria-labelledby="work-title" class="flex h-screen w-full flex-col bg-[#171715] text-stone-100">
-  <div class="mx-auto w-full max-w-7xl px-6 pt-28 md:px-12 md:pt-24">
-    <div class="mb-8 flex flex-col items-start gap-4 md:mb-12">
-      <h2 id="work-title" class="text-4xl leading-none md:text-6xl">Some heads we've turned.</h2>
-      <p class="max-w-xs text-sm leading-relaxed text-stone-300">Some like it classic, others like to experiment. Whatever your style, the best haircut is the one that feels like you.</p>
+<section id="work" class="work section-pad" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="work__head" data-reveal>
+      <h2 id="work-title" class="display-title" data-reveal-item>Some heads<br /> we've turned.</h2>
+      <p data-reveal-item>Some like it classic, others like to experiment. Whatever your style, the best haircut is the one that feels like you.</p>
+    </div>
+
+    <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos">
+      {estilos.map(({ imagen, width, alt }) => (
+        <li>
+          <img src={imagen} alt={alt} width={width} height="1200" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+
+    <div class="work__controls" data-work-controls hidden>
+      <button class="icon-button" type="button" aria-label="Previous photo" aria-controls="work-photos" aria-disabled="true" data-work-prev><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span></button>
+      <button class="icon-button" type="button" aria-label="Next photo" aria-controls="work-photos" data-work-next><span class="arrow-icon" aria-hidden="true"></span></button>
     </div>
   </div>
-  <div class="-mt-12 min-h-0 flex-1 md:mt-0">
-    <Carousel
-      items={estilos.map(({ imagen, alt }) => ({ src: imagen, alt }))}
-      fit="square"
-      cardHeight={0.4}
-      scrollDriven
-      scrollProgressSource="#work"
-      scrollSpeed={2}
-      captions={false}
-      showCounter={false}
-      showSubtitle={false}
-      intro="none"
-    />
-  </div>
 </section>
-</div>
+
+<script>
+  const photos = document.querySelector<HTMLElement>('#work-photos');
+  const controls = document.querySelector<HTMLElement>('[data-work-controls]');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-work-prev]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-work-next]');
+
+  if (photos && controls && previous && next) {
+    const cards = Array.from(photos.children);
+
+    function updateControls() {
+      if (!photos || !previous || !next) return;
+      previous.setAttribute('aria-disabled', String(photos.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(photos.scrollLeft >= photos.scrollWidth - photos.clientWidth - 1));
+    }
+
+    function move(direction: number) {
+      if (!photos || cards.length < 2) return;
+      const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      photos.scrollBy({ left: step * direction });
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    photos.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(photos);
+    controls.hidden = false;
+    updateControls();
+  }
+</script>
+
+<style>
+  .work__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem 4rem;
+    margin-bottom: clamp(1.75rem, 4.5vw, 4rem);
+  }
+
+  h2 {
+    color: var(--color-primary);
+    text-wrap: initial;
+  }
+
+  .work__head p {
+    max-width: 30ch;
+    margin-bottom: 0.2rem;
+    color: var(--color-foreground-variant);
+  }
+
+  .work__photos {
+    --photo-gap: clamp(0.75rem, 2vw, 1.75rem);
+    display: grid;
+    grid-auto-columns: calc((100% - 2 * var(--photo-gap)) / 3);
+    grid-auto-flow: column;
+    gap: var(--photo-gap);
+    overflow-x: auto;
+    padding-bottom: 0.9rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-divider);
+  }
+
+  li {
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+    align-self: start;
+    border: 1px solid var(--color-divider);
+    background: #26201a;
+  }
+
+  li:nth-child(3n + 2) { margin-top: clamp(1rem, 3vw, 2.5rem); }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+  }
+
+  .work__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .work__photos { scroll-behavior: smooth; }
+  }
+
+  @media (max-width: 680px) {
+    .work__head { grid-template-columns: 1fr; }
+    .work__photos { grid-auto-columns: 76%; }
+  }
+</style>
