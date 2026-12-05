@@ -6,8 +6,8 @@ interface Props {
 const { mode = 'compact' } = Astro.props;
 ---
 
-<a class:list={['logo', `logo--${mode}`]} href="#hero" aria-label={mode === 'large' ? "MO'S SHARP STYLE Barber, back to top" : 'Ebo Barber, back to top'}>
-  <span aria-hidden="true">{mode === 'large' ? "MO'S SHARP STYLE" : 'EBO'}</span>
+<a class:list={['logo', `logo--${mode}`]} href="#hero" aria-label="MO'S SHARP STYLE Barber, back to top">
+  <span aria-hidden="true">{mode === 'large' ? "MO'S SHARP STYLE" : "MO'S"}</span>
   {mode === 'large'
     ? <svg viewBox="0 0 256 256" aria-hidden="true">
         <mask id="footer-logo-mask" mask-type="luminance">

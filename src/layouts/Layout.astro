@@ -9,7 +9,7 @@ interface Props {
 const { title } = Astro.props;
 const description = "MO'S SHARP STYLE Barber in Edinburgh offers haircuts, skin fades and beard grooming. Walk-ins are welcome at 130a Slateford Road.";
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const socialImage = Astro.site ? new URL('/chair.webp', Astro.site) : undefined;
+const socialImage = Astro.site ? new URL('/heroDesk.webp', Astro.site) : undefined;
 const business = {
   '@context': 'https://schema.org',
   '@type': 'BarberShop',
@@ -17,11 +17,15 @@ const business = {
   ...(canonical && { url: canonical.href }),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '130a Slateford Rd',
+    streetAddress: '130a Slateford Road',
     addressLocality: 'Edinburgh',
     postalCode: 'EH14 1LR',
     addressCountry: 'GB',
   },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '10:00', closes: '17:00' },
+  ],
 };
 ---
 
@@ -34,12 +38,14 @@ const business = {
     <meta name="theme-color" content="#171411" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!Astro.site && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MO'S SHARP STYLE Barber" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}

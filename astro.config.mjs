@@ -5,8 +5,8 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// SITE_URL can override the public origin if the site moves to another domain.
-const site = process.env.SITE_URL || 'https://ebobarber.netlify.app/';
+// Set the public URL at build time once the deployment address is known.
+const site = process.env.SITE_URL?.trim() || undefined;
 
 export default defineConfig({
   site,

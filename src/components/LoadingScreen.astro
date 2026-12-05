@@ -1,5 +1,9 @@
 <div class="loading-screen" aria-hidden="true" data-loading-screen>
   <div class="loading-screen__track">
+    <svg class="loading-screen__name" viewBox="0 0 1000 200" aria-hidden="true">
+      <text x="500" y="80" text-anchor="middle">MO'S</text>
+      <text x="0" y="180" textLength="1000" lengthAdjust="spacingAndGlyphs">SHARP STYLE Barber</text>
+    </svg>
     <div class="loading-screen__progress"></div>
   </div>
 </div>
@@ -52,6 +56,17 @@
     width: calc(100% - 2 * clamp(2rem, 8vw, 8rem));
   }
 
+  .loading-screen__name {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    height: auto;
+    fill: var(--color-primary);
+    font-family: var(--serif);
+    font-size: 100px;
+  }
+
   .loading-screen__progress {
     height: 2px;
     background: var(--color-primary);
@@ -96,12 +111,12 @@
   const screen = document.querySelector<HTMLElement>('[data-loading-screen]');
 
   if (screen) {
-    const heroImage = document.querySelector<HTMLImageElement>('.hero__chair');
-    const heroReady = heroImage?.decode().catch(() => undefined) ?? Promise.resolve();
-    const ready = Promise.race([
-      heroReady,
-      new Promise<void>(resolve => setTimeout(resolve, 3000)),
-    ]);
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const background = hero && getComputedStyle(hero, '::before').backgroundImage;
+    const imageUrl = background && /^url\(["']?(.*?)["']?\)$/.exec(background)?.[1];
+    const heroImage = new Image();
+    if (imageUrl) heroImage.src = imageUrl;
+    const ready = imageUrl ? heroImage.decode().catch(() => undefined) : Promise.resolve();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     Promise.all([ready, new Promise(resolve => setTimeout(resolve, reducedMotion ? 0 : 1200))]).then(() => {
       screen.classList.add('is-retracting');
