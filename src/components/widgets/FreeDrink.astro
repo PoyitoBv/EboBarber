@@ -1,62 +1,27 @@
-<div class="free-drink">
-  <div class="free-drink__sticker">
-    <svg viewBox="0 0 533 860" aria-hidden="true">
-      <path class="free-drink__can-outline" d="M 135 82 Q 266 67 398 82 L 405 105 L 432 169 L 432 676 Q 430 698 392 711 L 141 711 Q 103 698 101 676 L 101 169 L 128 105 Z" />
-      <path d="M 135 82 Q 266 67 398 82 L 405 105 L 432 169 L 432 676 Q 430 698 392 711 L 392 728 L 488 728 Q 518 728 518 758 L 518 812 Q 518 842 488 842 L 45 842 Q 15 842 15 812 L 15 758 Q 15 728 45 728 L 141 728 L 141 711 Q 103 698 101 676 L 101 169 L 128 105 Z" />
-    </svg>
-    <img src="/drink.webp" alt="" width="533" height="800" loading="lazy" decoding="async" />
-    <span>Free drink</span>
-  </div>
-</div>
+<figure class="free-drink">
+  <img src="/drink.webp" alt="" width="533" height="800" loading="lazy" decoding="async" />
+  <figcaption>Free drink</figcaption>
+</figure>
 
 <style>
   .free-drink {
-    display: inline-block;
-    width: 150px;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    color: #f8f3e9;
+    text-align: center;
   }
 
-  .free-drink__sticker {
-    position: relative;
-    color: #171715;
-    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 15%));
-  }
-
-  .free-drink svg {
-    display: block;
-    width: 100%;
-    overflow: visible;
-  }
-
-  .free-drink path {
-    fill: var(--color-tertiary);
-    stroke: var(--color-tertiary);
-    stroke-width: 36px;
-    stroke-linejoin: round;
-  }
-
-  .free-drink .free-drink__can-outline {
-    stroke-width: 70px;
-  }
-
-  .free-drink img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+  img {
+    width: clamp(3.25rem, 5.7vw, 5.25rem);
     height: auto;
   }
 
-  .free-drink span {
-    position: absolute;
-    top: 88%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 900;
-    line-height: 1;
-    text-align: center;
+  figcaption {
+    font-size: 0.66rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
     text-transform: uppercase;
-    white-space: nowrap;
   }
 </style>

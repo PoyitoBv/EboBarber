@@ -1,27 +1,144 @@
-<section id="location" aria-labelledby="location-title" class="mb-12 bg-surface text-foreground">
-  <div class="mx-auto max-w-7xl px-6 py-24 md:px-12 md:py-32">
-    <h2 id="location-title" class="text-lg font-medium! leading-none [font-variation-settings:normal]! md:text-xl">See you here</h2>
-    <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
-      <address class="text-[clamp(2rem,5vw,4.5rem)] font-bold leading-tight tracking-tight not-italic"><a href="https://www.google.com/maps/place/Ebo+barber/@55.9251682,-3.245622,15z/data=!4m15!1m8!3m7!1s0x4887c7006340021b:0x1bac523aa5d811c!2sEbo+barber!8m2!3d55.9252326!4d-3.2458262!10e5!16s%2Fg%2F11zb1bqv2x!3m5!1s0x4887c7006340021b:0x1bac523aa5d811c!8m2!3d55.9252326!4d-3.2458262!16s%2Fg%2F11zb1bqv2x?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">130a Slateford Rd<br />Edinburgh EH14 1LR</a></address>
-      <p class="inline-block -skew-x-12 bg-primary px-4 py-2 text-sm font-bold text-[#171715]">Free parking</p>
-    </div>
-    <img src="/local.webp" alt="Ebo Barber shopfront on Slateford Road" width="1086" height="1448" loading="lazy" decoding="async" class="mx-auto mt-12 aspect-square w-full max-w-lg border-8 border-foreground object-cover object-center" />
-    <div class="mt-40 grid gap-10 border-t border-divider pt-8 sm:grid-cols-2">
-      <div>
-        <h3 class="mb-3 text-lg font-medium! text-foreground-variant [font-variation-settings:normal]!">Phone</h3>
-        <p class="text-xl"><a href="tel:07460648606" class="underline underline-offset-4">07460 648 606</a></p>
-        <h3 class="mb-3 mt-8 text-lg font-medium! text-foreground-variant [font-variation-settings:normal]!">Social media</h3>
-        <p class="flex flex-wrap gap-x-5 gap-y-2"><a href="https://www.instagram.com/ebo93551/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Instagram</a><a href="https://www.facebook.com/profile.php?id=61589443441410" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Facebook</a></p>
+<section id="location" class="location section-pad" aria-labelledby="location-title">
+  <div class="location__grid wrap">
+    <div class="location__copy">
+      <div data-reveal>
+        <h2 id="location-title" class="display-title" data-reveal-item>See you here</h2>
+        <address data-reveal-item>
+          <a href="https://www.google.com/maps/place/Ebo+barber/@55.9251682,-3.245622,15z/data=!4m15!1m8!3m7!1s0x4887c7006340021b:0x1bac523aa5d811c!2sEbo+barber!8m2!3d55.9252326!4d-3.2458262!10e5!16s%2Fg%2F11zb1bqv2x!3m5!1s0x4887c7006340021b:0x1bac523aa5d811c!8m2!3d55.9252326!4d-3.2458262!16s%2Fg%2F11zb1bqv2x?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">130a Slateford Rd<br />Edinburgh EH14 1LR <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+        </address>
+        <p class="kicker" data-reveal-item>Free parking</p>
       </div>
-      <div class="sm:text-right">
-        <h3 class="mb-3 text-lg font-medium! text-foreground-variant [font-variation-settings:normal]!">Opening hours</h3>
-        <dl class="max-w-sm space-y-2 sm:ml-auto">
-          <div class="flex flex-wrap justify-between gap-x-5"><dt>Monday to Thursday</dt><dd>09:00–18:00</dd></div>
-          <div class="flex flex-wrap justify-between gap-x-5"><dt>Friday</dt><dd>09:00–19:00</dd></div>
-          <div class="flex flex-wrap justify-between gap-x-5"><dt>Saturday</dt><dd>09:00–18:00</dd></div>
-          <div class="flex flex-wrap justify-between gap-x-5"><dt>Sunday</dt><dd>11:00–17:00</dd></div>
-        </dl>
+
+      <div class="location__details" data-reveal>
+        <div class="location__hours" data-reveal-item>
+          <h3>Opening hours</h3>
+          <dl>
+            <div><dt>Monday to Thursday</dt><dd>09:00–18:00</dd></div>
+            <div><dt>Friday</dt><dd>09:00–19:00</dd></div>
+            <div><dt>Saturday</dt><dd>09:00–18:00</dd></div>
+            <div><dt>Sunday</dt><dd>11:00–17:00</dd></div>
+          </dl>
+        </div>
+        <div class="location__contact" data-reveal-item>
+          <div>
+            <h3>Phone</h3>
+            <a href="tel:07460648606">07460 648 606</a>
+          </div>
+          <div>
+            <h3>Social media</h3>
+            <p><a href="https://www.instagram.com/ebo93551/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=61589443441410" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+          </div>
+        </div>
       </div>
     </div>
+
+    <figure data-reveal>
+      <img src="/local.webp" alt="Ebo Barber shopfront on Slateford Road" width="1086" height="1448" loading="lazy" decoding="async" />
+    </figure>
   </div>
 </section>
+
+<style>
+  .location {
+    border-block: 1px solid var(--color-divider);
+    background: #201a15;
+  }
+
+  .location__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.76fr);
+    gap: clamp(2.25rem, 8vw, 9rem);
+    align-items: center;
+  }
+
+  h2 {
+    color: var(--color-primary);
+    text-wrap: initial;
+  }
+
+  address {
+    margin-block: 1.3rem 0.8rem;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+    font-style: normal;
+    letter-spacing: -0.035em;
+    line-height: 1.35;
+  }
+
+  address span {
+    margin-left: 0.15em;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 0.65em;
+  }
+
+  a:hover { color: var(--color-primary); }
+
+  .location__details {
+    display: grid;
+    gap: 1.3rem;
+    margin-top: clamp(1.65rem, 4vw, 3rem);
+  }
+
+  h3 {
+    margin-bottom: 0.55rem;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .location__hours {
+    border-top: 1px solid #65503e;
+    padding-top: 1rem;
+  }
+
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.1rem 0.75rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-foreground-variant);
+    font-size: 0.9rem;
+  }
+
+  dd {
+    color: var(--color-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .location__contact,
+  .location__contact p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem clamp(0.8rem, 2.75vw, 2.4rem);
+  }
+
+  .location__contact a {
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-color: #9d8266;
+    text-underline-offset: 0.24em;
+  }
+
+  figure {
+    padding: clamp(0.4rem, 1.05vw, 0.95rem);
+    border: 1px solid #65503e;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .location__grid { grid-template-columns: 1fr; }
+    figure { max-width: 29rem; }
+  }
+</style>

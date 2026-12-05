@@ -1,158 +1,153 @@
-<section id="hero" class="hero" aria-labelledby="hero-title">
-  <div class="hero__composition">
-    <p class="hero__eyebrow">Happens in the chair</p>
-    <div class="hero__frame">
-      <h1 id="hero-title">Nothing<br />ordinary</h1>
-      <img class="hero__chair" src="/chair.webp" alt="" width="860" height="860" fetchpriority="high" />
-      <p class="hero__welcome">Walk-ins always welcome</p>
+<section id="hero" class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__main">
+    <div class="hero__intro" data-reveal>
+      <p class="hero__eyebrow kicker" data-reveal-item>Happens in the chair</p>
+      <h1 id="hero-title" data-reveal-item>Nothing<br /><em>ordinary</em></h1>
+      <p class="hero__welcome" data-reveal-item>Walk-ins always welcome</p>
+      <div data-reveal-item>
+        <a href="#services" class="hero__link">Our services <span class="arrow-icon arrow-icon--down-right" aria-hidden="true"></span></a>
+      </div>
     </div>
-    <button class="hero__button" type="button" data-scroll-to-services>Our services</button>
+    <figure class="hero__visual" data-reveal>
+      <img src="/chair.webp" alt="" width="860" height="860" fetchpriority="high" />
+    </figure>
   </div>
-  <div class="hero__border-overlay" aria-hidden="true">
-    <div class="hero__composition">
-      <p class="hero__eyebrow">Happens in the chair</p>
-      <div class="hero__frame"></div>
-      <span class="hero__button">Our services</span>
-    </div>
+  <div class="hero__caption">
+    <p>Est. 2026</p>
+    <p>Edinburgh, Scotland</p>
   </div>
 </section>
 
 <style>
-  .hero {
+  .hero { scroll-margin-top: 8rem; }
+
+  .hero__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    align-items: center;
+    gap: clamp(1rem, 3.5vw, 4rem);
+    padding-block: clamp(2rem, 5.2vw, 5rem) clamp(1.5rem, 3.25vw, 3rem);
+  }
+
+  .hero__intro {
     position: relative;
-    isolation: isolate;
-    overflow: clip;
-    height: 98svh;
-    background: #171715;
-    color: #D9B22F;
-    font-family: 'Playfair Display', serif;
-    --hero-width: 760px;
-    --curve-depth: 9%;
-    --base-mask: radial-gradient(75% var(--curve-depth) at 50% calc(67% + var(--curve-depth) + var(--curve-offset, 0px)), #000 99.9%, transparent 100%), linear-gradient(to bottom, transparent calc(67% + var(--curve-depth) + var(--curve-offset, 0px)), #000 calc(67% + var(--curve-depth) + var(--curve-offset, 0px)));
-  }
-
-  .hero::before {
-    position: absolute;
     z-index: 1;
-    inset: 0;
-    background: #171715;
-    mask-image: var(--base-mask);
-    mask-composite: var(--base-mask-composite, add);
-    content: '';
-  }
-
-  .hero__composition {
-    display: flex;
-    flex-direction: column;
-    width: min(100%, var(--hero-width));
-    min-height: 100svh;
-    margin: 0 auto;
-    padding: clamp(4rem, 11.5svh, 7rem) 3% 5rem;
   }
 
   .hero__eyebrow {
-    margin: 0 0 0.75rem 4.5%;
-    font-size: clamp(0.85rem, 4.2vw, 1.4rem);
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    font-family: Manrope, sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.1rem, 2.4vw, 2rem);
   }
 
-  .hero__frame {
-    position: relative;
-    flex: 1;
-    min-height: 31rem;
-    max-height: 40rem;
-    border: 1px solid #D9B22F;
-  }
-
-  .hero__border-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    mask-image: var(--base-mask);
-    mask-composite: var(--base-mask-composite, add);
-  }
-
-  .hero__border-overlay .hero__composition { visibility: hidden; }
-  .hero__border-overlay .hero__frame {
-    visibility: visible;
-    border-color: #fff;
+  .hero__eyebrow::before {
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    content: '';
   }
 
   h1 {
-    position: fixed;
-    top: calc(clamp(4rem, 11.5svh, 7rem) + clamp(1.275rem, 6.3vw, 2.1rem) + 0.75rem + 1px);
-    left: 50%;
-    width: calc(min(100vw, var(--hero-width)) - 6vw - 2px);
-    transform: translateX(-50%);
-    z-index: 0;
-    margin: 0;
-    padding: 0.08em 4% 0;
-    color: #f4f0e8;
-    font-size: clamp(3rem, 15vw, 7rem);
-    line-height: 1.18;
-    letter-spacing: 0;
-    font-variation-settings: 'wght' 900, 'wdth' 75, 'opsz' 20, 'GRAD' 20;
+    font-size: clamp(3.4rem, 8.8vw, 9.2rem);
+    font-weight: 450;
+    line-height: 0.91;
+    letter-spacing: -0.075em;
   }
 
-  .hero__chair {
-    position: absolute;
-    z-index: 2;
-    top: 22%;
-    left: 8%;
-    width: 84%;
-    height: 70%;
-    object-fit: contain;
+  h1 em {
+    color: var(--color-primary);
+    font-weight: 430;
   }
 
   .hero__welcome {
-    position: absolute;
-    z-index: 3;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    margin: 0;
-    color: #f4f0e8;
-    font-size: clamp(1rem, 4vw, 1.55rem);
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-align: center;
+    margin: clamp(1.4rem, 2.6vw, 2.25rem) 0 1.25rem;
+    color: var(--color-foreground-variant);
+    font-size: clamp(0.95rem, 1.55vw, 1.15rem);
   }
 
-  .hero__button {
-    cursor: pointer;
+  .hero__link {
+    display: inline-flex;
+    min-height: 3.25rem;
+    min-width: 10.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.095em;
+    text-transform: uppercase;
+    transition: color 220ms ease, background-color 220ms ease;
+  }
+
+  .hero__link:hover {
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .hero__link span { font-size: 1.15rem; }
+
+  .hero__visual {
     position: relative;
-    z-index: 2;
-    align-self: center;
-    margin-top: clamp(2.5rem, 7svh, 4.5rem);
-    padding: 0.35rem 1rem 0.35rem 2.1rem;
-    background: #f4f0e8;
-    clip-path: polygon(1.4rem 0, 100% 0, 100% 100%, 0 100%);
-    color: #171715;
-    font-size: clamp(1rem, 4vw, 1.5rem);
-    font-weight: 900;
-    line-height: 1.2;
-    text-decoration: none;
+    display: grid;
+    aspect-ratio: 1.13;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #4d3e30;
+    background: radial-gradient(ellipse at 50% 48%, #4d3829, #211a15 76%);
+  }
+
+  .hero__visual::before,
+  .hero__visual::after {
+    position: absolute;
+    inset: 8% 19% 9%;
+    border: 1px solid #d4b27b42;
+    border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+    content: '';
+  }
+
+  .hero__visual::after {
+    inset: 11% 22% 12%;
+    border-color: #d4b27b28;
+  }
+
+  .hero__visual img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.09);
+  }
+
+  .hero__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--color-divider);
+    color: var(--color-primary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
     text-transform: uppercase;
   }
 
-  .hero__button:hover { background: var(--color-tertiary); color: #171715; }
-  .hero__button:focus-visible { outline: 3px solid #D9B22F; outline-offset: 4px; }
+  @media (max-width: 680px) {
+    .hero__main {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
 
-  @media (min-width: 1024px) {
-    .hero { --hero-width: 1200px; }
+    h1 { font-size: clamp(3.4rem, 15.4vw, 6rem); }
+    .hero__visual { aspect-ratio: 1.25; }
   }
 
-  @media (max-width: 767px) {
-    .hero { --curve-depth: 6%; }
-  }
-
-  @media (max-width: 360px) {
-    .hero__frame { min-height: 27rem; }
-    h1 { font-size: 14.5vw; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__link { transition: none; }
   }
 </style>

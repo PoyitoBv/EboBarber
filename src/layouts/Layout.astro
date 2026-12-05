@@ -29,9 +29,7 @@ const business = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f4f0e8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#171411" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical.href} />}
@@ -46,12 +44,6 @@ const business = {
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage.href} />}
     <script type="application/ld+json" set:html={JSON.stringify(business).replace(/</g, '\\u003c')} />
-    <script is:inline>
-      document.documentElement.classList.add('is-loading');
-      history.scrollRestoration = 'manual';
-      window.scrollTo(0, 0);
-      window.addEventListener('pageshow', () => window.scrollTo(0, 0));
-    </script>
   </head>
   <body>
     <slot />
