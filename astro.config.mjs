@@ -5,8 +5,8 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Set SITE_URL to the final public HTTPS origin when building for production.
-const site = process.env.SITE_URL;
+// SITE_URL can override the public origin if the site moves to another domain.
+const site = process.env.SITE_URL || 'https://ebobarber.netlify.app/';
 
 export default defineConfig({
   site,

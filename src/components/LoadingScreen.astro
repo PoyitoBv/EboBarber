@@ -1,6 +1,6 @@
 <div class="loading-screen" aria-hidden="true" data-loading-screen>
-  <div class="loading-screen__rectangle" data-loading-rectangle>
-    <div class="loading-screen__inner" data-loading-inner></div>
+  <div class="loading-screen__columns">
+    {Array.from({ length: 6 }, () => <div class="loading-screen__column"></div>)}
   </div>
   <span class="loading-screen__count" data-loading-count>00</span>
 </div>
@@ -16,40 +16,45 @@
     inset: 0;
     z-index: 9999;
     pointer-events: none;
-    background: #211F1C;
   }
 
   :global(html.is-loading) .loading-screen {
     display: block;
   }
 
-  .loading-screen__rectangle {
-    position: absolute;
-    inset: 0;
-    background: var(--color-primary);
-    clip-path: inset(calc(50% - 6rem) calc(50% - 9rem));
+  .loading-screen__columns {
+    display: flex;
+    width: 100%;
+    height: 100%;
   }
 
-  .loading-screen__inner {
-    position: absolute;
-    inset: 0;
-    background: #211F1C;
-    transform: scale(0);
+  .loading-screen__column {
+    flex: 1;
+    background: var(--color-primary);
+    transform-origin: center bottom;
+  }
+
+  .loading-screen__column:nth-child(n + 4) {
+    display: none;
   }
 
   .loading-screen__count {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #211F1C;
+    bottom: clamp(1rem, 3vw, 3rem);
+    left: clamp(1rem, 3vw, 3rem);
+    color: #171715;
     font-family: monospace;
-    font-size: 6rem;
+    font-size: clamp(6rem, 18vw, 18rem);
     font-weight: 700;
     line-height: 0.8;
     font-variant-numeric: tabular-nums;
   }
 
+  @media (min-width: 768px) {
+    .loading-screen__column:nth-child(n + 4) {
+      display: block;
+    }
+  }
 </style>
 
 <script>
@@ -57,18 +62,18 @@
 
   const screen = document.querySelector<HTMLElement>('[data-loading-screen]');
   const count = screen?.querySelector<HTMLElement>('[data-loading-count]');
-  const rectangle = screen?.querySelector<HTMLElement>('[data-loading-rectangle]');
-  const inner = screen?.querySelector<HTMLElement>('[data-loading-inner]');
 
-  if (screen && count && rectangle && inner) {
+  if (screen && count) {
     const finish = () => {
       screen.remove();
       document.documentElement.classList.remove('is-loading');
     };
     const heroImage = document.querySelector<HTMLImageElement>('.hero__chair');
-    const ready = heroImage
-      ? Promise.race([heroImage.decode().catch(() => undefined), new Promise<void>(resolve => setTimeout(resolve, 3000))])
-      : Promise.resolve();
+    const heroReady = heroImage?.decode().catch(() => undefined) ?? Promise.resolve();
+    const ready = Promise.race([
+      heroReady,
+      new Promise<void>(resolve => setTimeout(resolve, 3000)),
+    ]);
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       Promise.all([ready, new Promise(resolve => setTimeout(resolve, 600))]).then(finish);
@@ -85,15 +90,15 @@
       });
 
       Promise.all([ready, counted]).then(() => {
+        const columns = gsap.utils.toArray<HTMLElement>('.loading-screen__column', screen)
+          .filter((column) => getComputedStyle(column).display !== 'none');
         gsap.set('.hero__chair', { y: 80 });
         gsap.set('#hero', { '--curve-offset': '80px' });
         gsap.timeline({ onComplete: finish })
           .to(progress, { value: 99, duration: 0.15, onUpdate: () => { count.textContent = String(Math.round(progress.value)).padStart(2, '0'); } })
           .to(count, { autoAlpha: 0, duration: 0.2 })
-          .to(rectangle, { clipPath: 'inset(0%)', duration: 1, ease: 'power3.out' })
-          .to(inner, { scale: 1, duration: 1, ease: 'power3.out' }, '<0.25')
-          .to(screen, { autoAlpha: 0, duration: 0.4 }, '>-0.15')
-          .to('.hero__chair', { y: 0, duration: 1.1, ease: 'power3.out' }, '<')
+          .to(columns, { scaleY: 0, duration: 0.8, stagger: 0.1, ease: 'power3.inOut' })
+          .to('.hero__chair', { y: 0, duration: 1.1, ease: 'power3.out' }, '<0.2')
           .to('#hero', { '--curve-offset': '0px', duration: 1.1, ease: 'power3.out' }, '<');
       });
     }

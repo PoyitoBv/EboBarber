@@ -77,6 +77,11 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     ease: 'none',
     scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true },
   });
+  gsap.to('[data-services-drink]', {
+    y: 100,
+    ease: 'none',
+    scrollTrigger: { trigger: '[data-services-drink]', start: 'top bottom', end: 'bottom top', scrub: true },
+  });
 });
 
 gsap.matchMedia().add({

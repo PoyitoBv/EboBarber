@@ -1,4 +1,4 @@
-<div class="marquee" aria-label="Ebo Barber">
+<div class="marquee" aria-hidden="true">
   <div class="marquee__track" aria-hidden="true">
     {[0, 1].map(() => (
       <div class="marquee__group">
@@ -16,8 +16,8 @@
     z-index: 1;
     height: 40px;
     overflow: hidden;
-    background: #185cff;
-    color: #211f1c;
+    background: var(--color-primary);
+    color: #171715;
   }
 
   .marquee__track {
@@ -38,7 +38,7 @@
   .marquee__item {
     flex: none;
     padding: 0 24px;
-    font-family: 'Roboto Serif', serif;
+    font-family: 'Playfair Display', serif;
     font-size: 20px;
     font-weight: 900;
     font-variation-settings: 'wght' 900, 'wdth' 50, 'opsz' 20, 'GRAD' 20;

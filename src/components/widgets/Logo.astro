@@ -1,0 +1,73 @@
+---
+interface Props {
+  mode?: 'compact' | 'large';
+}
+
+const { mode = 'compact' } = Astro.props;
+---
+
+<a class:list={['logo', `logo--${mode}`]} href="#hero" aria-label="Ebo Barber, back to top">
+  <span aria-hidden="true">EBO</span>
+  {mode === 'large'
+    ? <img class="logo__image" src="/logo.webp" alt="" width="480" height="487" loading="lazy" />
+    : <span class="logo__star" aria-hidden="true">★</span>}
+  <span aria-hidden="true">BARBER</span>
+</a>
+
+<style>
+  .logo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .logo--compact {
+    position: fixed;
+    z-index: 100;
+    top: max(0.75rem, env(safe-area-inset-top));
+    left: 50%;
+    gap: 0.55rem;
+    padding: 0.3rem 0.8rem;
+    mix-blend-mode: difference;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    transform: translateX(-50%);
+  }
+
+  .logo span:first-child { text-align: right; }
+
+  .logo__star { font-size: 0.8em; }
+
+  .logo--large {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    gap: 0.5rem;
+    padding: 1rem clamp(1rem, 3vw, 3rem);
+    color: var(--color-primary);
+    font-size: min(14vw, 224px);
+    font-variation-settings: 'wght' 900, 'wdth' 70;
+    letter-spacing: -0.04em;
+  }
+
+  .logo--large span:last-child { text-align: right; }
+  .logo--large span:first-child { text-align: left; }
+
+  .logo__image {
+    flex: 0 0 min(14vw, 224px);
+    width: min(14vw, 224px);
+    height: auto;
+  }
+
+  .logo:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+</style>
