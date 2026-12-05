@@ -1,4 +1,11 @@
+---
+import Title from './widgets/Title.astro';
+---
 <section id="about" class="about" aria-labelledby="about-title">
+  <img class="about__corner about__corner--top-left" src="/gold_corner.jpg" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--top-right" src="/gold_corner.jpg" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--bottom-left" src="/gold_corner.jpg" alt="" aria-hidden="true" />
+  <img class="about__corner about__corner--bottom-right" src="/gold_corner.jpg" alt="" aria-hidden="true" />
   <div class="about__grid wrap section-pad">
     <div class="about__identity" data-reveal>
       <p class="kicker" data-reveal-item>Meet your barber</p>
@@ -6,7 +13,7 @@
       <p class="about__years" data-reveal-item>15 years<br />as a professional</p>
     </div>
     <div class="about__story" data-reveal>
-      <h2 id="about-title" data-reveal-item>It's not just about how you look.<br /><em>It's about how you feel.</em></h2>
+      <Title id="about-title">It's not just about how you look.<br /><em>It's about how you feel.</em></Title>
       <p data-reveal-item>There’s something about a fresh haircut that changes the way you carry yourself. A little more confidence, a better mood, a fresh start. That’s what barbering is all about for me.</p>
     </div>
   </div>
@@ -14,10 +21,28 @@
 
 <style>
   .about {
+    position: relative;
+    isolation: isolate;
     overflow: clip;
-    border-top: 1px solid var(--color-divider);
+    margin-inline: var(--gutter);
+    margin-top: var(--gutter);
+    border: 1px solid var(--color-divider);
+    border-radius: 1rem;
     background: #201a15;
   }
+
+  .about__corner {
+    position: absolute;
+    width: clamp(3.5rem, 7vw, 6rem);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    filter: invert(1) sepia(1) saturate(4) hue-rotate(350deg) brightness(1);
+  }
+
+  .about__corner--top-left { top: 1rem; left: 1rem; transform: scaleY(-1); }
+  .about__corner--top-right { top: 1rem; right: 1rem; transform: scale(-1); }
+  .about__corner--bottom-left { bottom: 1rem; left: 1rem; }
+  .about__corner--bottom-right { bottom: 1rem; right: 1rem; transform: scaleX(-1); }
 
   .about__grid {
     display: grid;

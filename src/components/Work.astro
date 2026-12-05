@@ -1,4 +1,5 @@
 ---
+import Title from './widgets/Title.astro';
 const estilos = [
   { imagen: '/photos/haircut-1.webp', width: 992, alt: 'Side view of a short brown haircut with a skin fade' },
   { imagen: '/photos/haircut-2.webp', width: 930, alt: 'Dark textured haircut with faded sides' },
@@ -12,11 +13,11 @@ const estilos = [
 <section id="work" class="work section-pad" aria-labelledby="work-title">
   <div class="wrap">
     <div class="work__head" data-reveal>
-      <h2 id="work-title" class="display-title" data-reveal-item>Some heads<br /> we've turned.</h2>
+      <Title id="work-title" class="display-title">Some heads<br /> we've turned.</Title>
       <p data-reveal-item>Some like it classic, others like to experiment. Whatever your style, the best haircut is the one that feels like you.</p>
     </div>
 
-    <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos">
+    <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos" data-lenis-prevent-horizontal>
       {estilos.map(({ imagen, width, alt }) => (
         <li>
           <img src={imagen} alt={alt} width={width} height="1200" loading="lazy" decoding="async" />
@@ -90,9 +91,10 @@ const estilos = [
     overflow-x: auto;
     padding-bottom: 0.9rem;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-primary) var(--color-divider);
+    scrollbar-width: none;
   }
+
+  .work__photos::-webkit-scrollbar { display: none; }
 
   li {
     position: relative;
@@ -120,9 +122,6 @@ const estilos = [
     margin-top: 1.25rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .work__photos { scroll-behavior: smooth; }
-  }
 
   @media (max-width: 680px) {
     .work__head { grid-template-columns: 1fr; }

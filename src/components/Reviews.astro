@@ -1,19 +1,18 @@
 ---
+import Title from './widgets/Title.astro';
 
 const reviews = [
   { text: 'A fresh haircut can change your whole mood, and today I’m honestly so happy with mine. Huge respect to Ebo Barber for the amazing work. Talented and truly one of the best barbers around. Thank you for the clean cut, the good energy, and the confidence boost. Highly recommended to anyone looking for a top-quality barber experience.', author: 'Top Halmat' },
   { text: 'Best barber I’ve been to, hands down. The attention to detail is next level and they really take their time to get everything perfect. Clean environment, good vibes, and proper professional service from start to finish. Always leave feeling fresh and confident.', author: 'Mohammed Ahmed' },
   { text: 'Started going here when it opened. This is the first barber to actually listen to what I want, and he’s very polite and friendly. The cleanliness is 100%. He covers all aspects of hair, from cutting, washing and dyeing hair. Top bloke, honestly a great barber in Edinburgh.', author: 'Gordon Porteous' },
-  { text: 'I have been going to Ibo for my haircuts for over 9 years now and every single time my hair is cut to perfection. The shop is very modern and clean and also offers free drinks for customers! I couldn’t recommend this barber more and I have 100% faith that you will leave more than satisfied with your haircut!', author: 'Jack' },
-  { text: 'If I could put more stars I would, haircuts 10/10 and free drinks for customers. Couldn’t recommend this barber enough 👍…', author: 'Daniel Foot' },
 ];
 ---
 <section id="reviews" class="reviews section-pad" aria-labelledby="reviews-title">
   <div class="reviews__grid wrap">
     <div class="reviews__aside" data-reveal>
-      <h2 id="reviews-title" data-reveal-item>In their<br /> own words</h2>
+      <Title id="reviews-title">In their<br /> own words</Title>
       <div class="reviews__controls" data-review-controls data-reveal-item hidden>
-        <span class="reviews__index" data-review-index>01 / 05</span>
+        <span class="reviews__index" data-review-index>01 / 03</span>
         <div>
           <button class="icon-button" type="button" aria-label="Previous review" aria-controls="review-quotes" data-review-prev><span class="arrow-icon arrow-icon--left" aria-hidden="true"></span></button>
           <button class="icon-button" type="button" aria-label="Next review" aria-controls="review-quotes" data-review-next><span class="arrow-icon" aria-hidden="true"></span></button>

@@ -1,67 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LoadingScreen from '../components/LoadingScreen.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Work from '../components/Work.astro';
 import Services from '../components/Services.astro';
-import Loyalty from '../components/Loyalty.astro';
 import Reviews from '../components/Reviews.astro';
 import Location from '../components/Location.astro';
 import Footer from '../components/Footer.astro';
-import Logo from '../components/widgets/Logo.astro';
 ---
 
 <Layout title="Ebo Barber | Haircuts and Beard Grooming in Edinburgh">
-  <header class="site-header wrap">
-    <Logo />
-    <nav aria-label="Main navigation">
-      <a href="#about">Meet your barber</a>
-      <a href="#services">Our services</a>
-      <a href="#location">See you here</a>
-    </nav>
-  </header>
+  <LoadingScreen />
   <main>
     <Hero />
-    <Work />
     <About />
+    <Work />
     <Services />
-    <Loyalty />
     <Reviews />
     <Location />
   </main>
   <Footer />
 </Layout>
 
-<style>
-  .site-header {
-    display: flex;
-    min-height: 5.1rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--color-divider);
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem clamp(0.8rem, 3.3vw, 3rem);
-    color: var(--color-foreground-variant);
-    font-size: 0.8rem;
-    font-weight: 650;
-  }
-
-  nav a:hover { color: var(--color-primary); }
-
-  @media (max-width: 570px) {
-    .site-header {
-      min-height: auto;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    nav { justify-content: center; }
-  }
-</style>

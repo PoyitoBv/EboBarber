@@ -1,33 +1,61 @@
 ---
-import FreeDrink from './widgets/FreeDrink.astro';
-
+import Title from './widgets/Title.astro';
 const servicios = [
-  { categoria: 'Haircuts', opciones: [{ nombre: 'Normal hair cut', precio: '£15' }, { nombre: 'Skin fade', precio: '£18' }, { nombre: 'Scissors cut all over', precio: '£16' }, { nombre: 'Clipper cut all over', precio: '£11' }, { nombre: 'Head clean shave with hot towel', precio: '£16' }] },
-  { categoria: 'Kids', opciones: [{ nombre: 'Normal hair cut under 12 years', precio: '£12' }, { nombre: 'Skin fade under 15 years', precio: '£15' }] },
-  { categoria: 'Beard and shaving', opciones: [{ nombre: 'Beard trim & razor line up', precio: '£15' }, { nombre: 'Hot towel clean shave', precio: '£15' }, { nombre: 'Beard trim all over', precio: '£7' }, { nombre: 'Full facial steam & hot towel clean shave', precio: '£20' }] },
-  { categoria: 'Students', opciones: [{ nombre: 'Hair cut', precio: '£14' }, { nombre: 'Skin fade', precio: '£17' }, { nombre: 'Scissor cut', precio: '£15' }] },
-  { categoria: 'Other services', opciones: [{ nombre: 'Full head colour', precio: '£20' }, { nombre: 'Eyebrows', precio: '£5' }, { nombre: 'Ear wax', precio: '£4' }] },
-  { categoria: 'Pensioners', opciones: [{ nombre: 'Clipper all over', precio: '£10' }, { nombre: 'Normal cut', precio: '£13' }, { nombre: 'Scissors cut', precio: '£14' }] },
-  { categoria: 'Products', opciones: [{ nombre: 'Hair styling powder', precio: '£10' }, { nombre: 'After shave cream cologne', precio: '£10' }, { nombre: 'After shave cologne spray', precio: '£5' }, { nombre: 'Hair styling spray', precio: '£10' }, { nombre: 'Hair wax', precio: '£6' }] },
+  { categoria: 'Services', opciones: [
+    { nombre: 'Normal haircut', precio: '£16' },
+    { nombre: 'Taper fade', precio: '£19' },
+    { nombre: 'Skin fade', precio: '£19' },
+    { nombre: 'Scissor cut', precio: '£17' },
+    { nombre: 'All over', precio: '£12' },
+    { nombre: 'Long haircut', precio: '£20' },
+    { nombre: 'Kids haircut', precio: '£15' },
+    { nombre: 'O.A.P haircut', precio: '£12' },
+    { nombre: 'Boys skin fade (under 16)', precio: '£17' },
+    { nombre: 'Beard trim and shape up', precio: '£15' },
+    { nombre: 'Hot towel shave', precio: '£17' },
+  ] },
+  { categoria: 'Hair and beard combinations', opciones: [
+    { nombre: 'Normal haircut & beard trim, shape up + hot towel', precio: '£28' },
+    { nombre: 'Haircut & hot shave', precio: '£30' },
+    { nombre: 'Skin fade & beard trim, shape up + hot towel', precio: '£30' },
+  ] },
+  { categoria: 'Colouring services', opciones: [
+    { nombre: 'Hair colour', precio: '£20' },
+    { nombre: 'Beard colour', precio: '£10' },
+  ] },
+  { categoria: 'Extras', opciones: [
+    { nombre: 'Nose wax', precio: '£3' },
+    { nombre: 'Ear wax', precio: '£3' },
+    { nombre: 'Eyebrow threading', precio: '£5' },
+    { nombre: 'Hair wash', precio: '£5' },
+    { nombre: 'Face mask', precio: '£5' },
+  ] },
+  { categoria: 'Products', opciones: [
+    { nombre: 'Hair styling powder', precio: '£8' },
+    { nombre: 'Hair styling wax', precio: '£8' },
+    { nombre: 'Hair spray', precio: '£10' },
+    { nombre: 'Hand & face cream', precio: '£10' },
+    { nombre: 'After shave', precio: '£7' },
+  ] },
 ];
 ---
 <section id="services" class="services section-pad" aria-labelledby="services-title">
-  <div class="wrap">
+  <div class="wrap services__layout">
+    <div class="services__stage">
     <div class="services__head">
       <div data-reveal>
         <p class="kicker" data-reveal-item>Our services</p>
-        <h2 id="services-title" class="display-title" data-reveal-item>What we do</h2>
-      </div>
-      <div class="services__photos" aria-hidden="true" data-reveal>
-        <img src="/corte-a-tijera.webp" alt="" width="724" height="724" loading="lazy" decoding="async" data-reveal-item />
-        <img src="/degradado-bajo.webp" alt="" width="724" height="724" loading="lazy" decoding="async" data-reveal-item />
-        <img src="/barba-perfilada.webp" alt="" width="724" height="724" loading="lazy" decoding="async" data-reveal-item />
+        <Title id="services-title" class="display-title">What we do</Title>
       </div>
     </div>
 
     <div class="services__menu">
-      {servicios.map(({ categoria, opciones }) => (
-        <div class="services__category" data-reveal>
+      {servicios.flatMap((servicio, index) => index === 0 ? [
+        { ...servicio, variant: 'full' },
+        { ...servicio, opciones: servicio.opciones.slice(0, 6), variant: 'part' },
+        { ...servicio, categoria: 'Services (continued)', opciones: servicio.opciones.slice(6), variant: 'part' },
+      ] : [{ ...servicio, variant: '' }]).map(({ categoria, opciones, variant }) => (
+        <div class:list={['services__category', variant && `services__category--${variant}`]} data-reveal>
           <h3 data-reveal-item>{categoria}</h3>
           <dl data-reveal-item>
             {opciones.map(({ nombre, precio }) => (
@@ -41,11 +69,17 @@ const servicios = [
       ))}
       <div class="services__offer" data-reveal>
         <div class="services__offer-copy" data-reveal-item>
-          <p class="kicker">Free with every service.</p>
-          <p>Ear flaming &amp; Nose wax</p>
+          <p class="kicker">The complete treatment</p>
+          <h3>Full Service <span>£38</span></h3>
+          <p>Haircut, beard trim, face mask, waxing, hot towel and face steamer.</p>
         </div>
-        <div class="services__drink" data-reveal-item><FreeDrink /></div>
       </div>
+    </div>
+    <div class="services__progress" aria-hidden="true"><span></span></div>
+    <div class="services__booking">
+      <a href="https://mos-sharp-style-barber.co.uk/book">Booking <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+      <p>Walk-ins always welcome</p>
+    </div>
     </div>
 
     <div class="services__welcome" data-reveal>
@@ -54,6 +88,53 @@ const servicios = [
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia();
+
+  media.add('(max-width: 760px) and (prefers-reduced-motion: no-preference)', () => {
+    const stage = document.querySelector<HTMLElement>('.services__stage');
+    if (!stage) return;
+
+    stage.classList.add('services__stage--animated');
+    const panels = Array.from(stage.querySelectorAll<HTMLElement>('.services__category:not(.services__category--full), .services__offer'));
+    const progress = stage.querySelector<HTMLElement>('.services__progress span');
+
+    // Keep every price reachable when the viewport is too short for a panel.
+    if (stage.offsetHeight > window.innerHeight) {
+      stage.classList.remove('services__stage--animated');
+      return;
+    }
+
+    gsap.set(panels.slice(1), { autoAlpha: 0, y: 12 });
+    gsap.set(progress, { scaleY: 0, transformOrigin: 'top' });
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: stage,
+        start: 'top top',
+        end: () => `+=${window.innerHeight * panels.length * 0.75}`,
+        pin: true,
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => gsap.set(progress, { scaleY: self.progress }),
+      },
+    });
+
+    panels.forEach((panel, index) => {
+      timeline.to({}, { duration: 1 });
+      if (panels[index + 1]) {
+        timeline.to(panel, { autoAlpha: 0, y: -12, duration: 0.2 });
+        timeline.to(panels[index + 1], { autoAlpha: 1, y: 0, duration: 0.2 }, '<');
+      }
+    });
+
+    return () => stage.classList.remove('services__stage--animated');
+  });
+</script>
 
 <style>
   .services {
@@ -64,35 +145,28 @@ const servicios = [
     color: #262018;
   }
 
-  .services__head {
+  .services__layout {
+    display: block;
+  }
+
+  .services__stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
-    align-items: end;
-    gap: 1.5rem clamp(2rem, 6vw, 6rem);
-    padding-bottom: clamp(2rem, 5vw, 4.75rem);
-    border-bottom: 1px solid var(--color-divider);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(2.5rem, 7vw, 8rem);
+  }
+
+  .services__head {
+    position: sticky;
+    top: 2rem;
+    display: grid;
+    gap: 2rem;
   }
 
   h2 { margin-top: 0.65rem; }
 
-  .services__photos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.35rem, 1.25vw, 1rem);
-  }
-
-  .services__photos img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-  }
-
-  .services__menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(2.5rem, 7vw, 8rem);
-  }
+  .services__category--part { display: none; }
+  .services__progress, .services__booking { display: none; }
 
   .services__category {
     padding-block: 1.65rem 2.15rem;
@@ -120,27 +194,35 @@ const servicios = [
   }
 
   .services__offer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    grid-column: 1 / -1;
     align-items: center;
-    gap: 1rem;
     margin-block: 1.65rem;
     padding: clamp(1rem, 3vw, 2.5rem);
     background: #2b2119;
     color: var(--color-foreground);
   }
 
+  .services__offer-copy { width: 100%; }
   .services__offer-copy .kicker { color: #d4b27b; }
 
-  .services__offer-copy p:last-child {
-    margin-top: 0.7rem;
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 2.6vw, 2.3rem);
-    line-height: 1.13;
-    letter-spacing: -0.04em;
+  .services__offer-copy h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 0.7rem;
+    color: #f8f3e9;
   }
 
+  .services__offer-copy h3 span {
+    color: #d4b27b;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .services__offer-copy p:last-child { line-height: 1.5; }
+
   .services__welcome {
+    grid-column: 1 / -1;
     display: grid;
     gap: 0.75rem;
     margin-top: clamp(2.5rem, 6vw, 5rem);
@@ -155,8 +237,63 @@ const servicios = [
   }
 
   @media (max-width: 760px) {
-    .services__head,
-    .services__menu { grid-template-columns: 1fr; }
+    .services__stage { position: relative; grid-template-columns: 1fr; }
+    .services__head { position: static; }
+    .services__category { border-bottom: 0; }
     .services__offer { margin-bottom: 0; }
+
+    .services__booking {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .services__booking a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 3.25rem;
+      background: #2b2119;
+      color: var(--color-foreground);
+      font-weight: 700;
+    }
+
+    .services__booking p { font-size: 0.8rem; }
+
+    .services__stage--animated {
+      min-height: 100svh;
+      grid-template-rows: auto 1fr auto;
+      align-content: stretch;
+      padding-block: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .services__stage--animated .services__menu {
+      display: grid;
+      align-self: center;
+      margin-top: 2rem;
+      padding-right: 1rem;
+    }
+    .services__stage--animated .services__menu > * { grid-area: 1 / 1; }
+    .services__stage--animated .services__category--full { display: none; }
+    .services__stage--animated .services__category--part { display: block; }
+
+    .services__stage--animated .services__progress {
+      position: absolute;
+      top: 25%;
+      right: 0;
+      bottom: 25%;
+      display: block;
+      width: 2px;
+      background: var(--color-divider);
+    }
+
+    .services__progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #765328;
+    }
   }
 </style>

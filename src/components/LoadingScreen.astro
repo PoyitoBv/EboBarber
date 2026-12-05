@@ -1,8 +1,7 @@
 <div class="loading-screen" aria-hidden="true" data-loading-screen>
-  <div class="loading-screen__columns">
-    {Array.from({ length: 6 }, () => <div class="loading-screen__column"></div>)}
+  <div class="loading-screen__track">
+    <div class="loading-screen__progress"></div>
   </div>
-  <span class="loading-screen__count" data-loading-count>00</span>
 </div>
 
 <style>
@@ -10,97 +9,113 @@
     overflow: hidden;
   }
 
+  :global(.hero::before),
+  :global(.hero__caption),
+  :global(.hero__subtitle),
+  :global(.hero__booking),
+  :global(main > :not(.hero)),
+  :global(body > footer) {
+    transition: opacity 500ms ease;
+  }
+
+  :global(html.hero-entering .hero::before),
+  :global(html.hero-entering .hero__caption),
+  :global(html.hero-entering .hero__subtitle),
+  :global(html.hero-entering .hero__booking),
+  :global(html.hero-entering main > :not(.hero)),
+  :global(html.hero-entering body > footer) {
+    opacity: 0;
+  }
+
   .loading-screen {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    transition: opacity 300ms ease;
   }
 
   :global(html.is-loading) .loading-screen {
-    display: block;
-  }
-
-  .loading-screen__columns {
     display: flex;
-    width: 100%;
-    height: 100%;
   }
 
-  .loading-screen__column {
-    flex: 1;
+  .loading-screen.is-finished {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loading-screen__track {
+    position: relative;
+    width: calc(100% - 2 * clamp(2rem, 8vw, 8rem));
+  }
+
+  .loading-screen__progress {
+    height: 2px;
     background: var(--color-primary);
-    transform-origin: center bottom;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: loading-progress 1.2s ease-in-out forwards;
   }
 
-  .loading-screen__column:nth-child(n + 4) {
-    display: none;
+  .loading-screen.is-retracting .loading-screen__progress {
+    animation: loading-retract 200ms ease-in forwards;
   }
 
-  .loading-screen__count {
-    position: absolute;
-    bottom: clamp(1rem, 3vw, 3rem);
-    left: clamp(1rem, 3vw, 3rem);
-    color: #171715;
-    font-family: monospace;
-    font-size: clamp(6rem, 18vw, 18rem);
-    font-weight: 700;
-    line-height: 0.8;
-    font-variant-numeric: tabular-nums;
+  @keyframes loading-progress {
+    to { transform: scaleX(1); }
   }
 
-  @media (min-width: 768px) {
-    .loading-screen__column:nth-child(n + 4) {
-      display: block;
+  @keyframes loading-retract {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loading-screen__progress,
+    .loading-screen.is-retracting .loading-screen__progress {
+      animation: none;
+      transform: scaleX(1);
+    }
+
+    .loading-screen,
+    :global(.hero::before),
+    :global(.hero__caption),
+    :global(.hero__subtitle),
+    :global(.hero__booking),
+    :global(main > :not(.hero)),
+    :global(body > footer) {
+      transition: none;
     }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-
   const screen = document.querySelector<HTMLElement>('[data-loading-screen]');
-  const count = screen?.querySelector<HTMLElement>('[data-loading-count]');
 
-  if (screen && count) {
-    const finish = () => {
-      screen.remove();
-      document.documentElement.classList.remove('is-loading');
-    };
+  if (screen) {
     const heroImage = document.querySelector<HTMLImageElement>('.hero__chair');
     const heroReady = heroImage?.decode().catch(() => undefined) ?? Promise.resolve();
     const ready = Promise.race([
       heroReady,
       new Promise<void>(resolve => setTimeout(resolve, 3000)),
     ]);
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      Promise.all([ready, new Promise(resolve => setTimeout(resolve, 600))]).then(finish);
-    } else {
-      const progress = { value: 0 };
-      const counted = new Promise<void>((resolve) => {
-        gsap.to(progress, {
-          value: 95,
-          duration: 0.6,
-          ease: 'power1.inOut',
-          onUpdate: () => { count.textContent = String(Math.round(progress.value)).padStart(2, '0'); },
-          onComplete: resolve,
-        });
-      });
-
-      Promise.all([ready, counted]).then(() => {
-        const columns = gsap.utils.toArray<HTMLElement>('.loading-screen__column', screen)
-          .filter((column) => getComputedStyle(column).display !== 'none');
-        gsap.set('.hero__chair', { y: 80 });
-        gsap.set('#hero', { '--curve-offset': '80px' });
-        gsap.timeline({ onComplete: finish })
-          .to(progress, { value: 99, duration: 0.15, onUpdate: () => { count.textContent = String(Math.round(progress.value)).padStart(2, '0'); } })
-          .to(count, { autoAlpha: 0, duration: 0.2 })
-          .to(columns, { scaleY: 0, duration: 0.8, stagger: 0.1, ease: 'power3.inOut' })
-          .to('.hero__chair', { y: 0, duration: 1.1, ease: 'power3.out' }, '<0.2')
-          .to('#hero', { '--curve-offset': '0px', duration: 1.1, ease: 'power3.out' }, '<');
-      });
-    }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Promise.all([ready, new Promise(resolve => setTimeout(resolve, reducedMotion ? 0 : 1200))]).then(() => {
+      screen.classList.add('is-retracting');
+      setTimeout(() => {
+        screen.classList.add('is-finished');
+        setTimeout(() => {
+          screen.remove();
+          document.documentElement.classList.remove('is-loading');
+          const heroTitle = document.querySelector('#hero-title');
+          heroTitle?.setAttribute('data-title-ready', '');
+          heroTitle?.dispatchEvent(new Event('title:reveal'));
+          setTimeout(() => document.documentElement.classList.remove('hero-entering'), reducedMotion ? 0 : 200);
+        }, reducedMotion ? 0 : 300);
+      }, reducedMotion ? 0 : 200);
+    });
   }
 </script>

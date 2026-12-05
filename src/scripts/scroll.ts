@@ -1,5 +1,5 @@
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+const groups = Array.from(document.querySelectorAll<HTMLElement>('.reviews [data-reveal]'));
 const animations = new Set<Animation>();
 
 const observer = new IntersectionObserver((entries) => {

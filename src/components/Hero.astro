@@ -1,31 +1,50 @@
+---
+import Title from './widgets/Title.astro';
+import BookButton from './widgets/BookButton.astro';
+---
 <section id="hero" class="hero wrap" aria-labelledby="hero-title">
-  <div class="hero__main">
-    <div class="hero__intro" data-reveal>
-      <p class="hero__eyebrow kicker" data-reveal-item>Happens in the chair</p>
-      <h1 id="hero-title" data-reveal-item>Nothing<br /><em>ordinary</em></h1>
-      <p class="hero__welcome" data-reveal-item>Walk-ins always welcome</p>
-      <div data-reveal-item>
-        <a href="#services" class="hero__link">Our services <span class="arrow-icon arrow-icon--down-right" aria-hidden="true"></span></a>
-      </div>
-    </div>
-    <figure class="hero__visual" data-reveal>
-      <img src="/chair.webp" alt="" width="860" height="860" fetchpriority="high" />
-    </figure>
-  </div>
   <div class="hero__caption">
     <p>Est. 2026</p>
-    <p>Edinburgh, Scotland</p>
+    <a href="https://mos-sharp-style-barber.co.uk/book">Book now <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+  </div>
+  <div class="hero__main">
+    <div class="hero__intro" data-reveal>
+      <Title as="h1" id="hero-title" trigger="manual"><span class="hero__title-line">Style is never an</span><br /><em>accident.</em></Title>
+      <p class="hero__subtitle" data-reveal-item>Considered cuts, meticulous grooming and confidence in every detail.</p>
+    </div>
+    <div class="hero__booking" data-reveal>
+      <div class="hero__button" data-reveal-item>
+        <BookButton mode="expanded" />
+      </div>
+      <p class="hero__welcome" data-reveal-item>Walk-ins always welcome</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .hero { scroll-margin-top: 8rem; }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    scroll-margin-top: 8rem;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--gutter));
+    background: url('/heroDesk.webp') center / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 75%, transparent),
+      linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+    content: '';
+  }
 
   .hero__main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-    align-items: center;
-    gap: clamp(1rem, 3.5vw, 4rem);
+    min-height: clamp(28rem, 50vw, 48rem);
+    align-content: center;
+    gap: 0;
     padding-block: clamp(2rem, 5.2vw, 5rem) clamp(1.5rem, 3.25vw, 3rem);
   }
 
@@ -34,100 +53,72 @@
     z-index: 1;
   }
 
-  .hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: clamp(1.1rem, 2.4vw, 2rem);
-  }
-
-  .hero__eyebrow::before {
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
-    content: '';
+  .hero__subtitle {
+    max-width: 30ch;
+    margin-top: 1.5rem;
+    color: var(--color-foreground-variant);
+    font-size: clamp(0.95rem, 1.55vw, 1.15rem);
+    line-height: 1.5;
   }
 
   h1 {
-    font-size: clamp(3.4rem, 8.8vw, 9.2rem);
+    font-size: clamp(3.4rem, 6vw, 6.5rem);
     font-weight: 450;
-    line-height: 0.91;
+    line-height: 0.55;
     letter-spacing: -0.075em;
   }
 
+  .hero__title-line {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+    font-size: clamp(2.1rem, 4vw, 4rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+
   h1 em {
+    position: relative;
+    z-index: 0;
     color: var(--color-primary);
-    font-weight: 430;
+    font-family: 'Tangerine', cursive;
+    font-size: 1.6em;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  .hero__booking {
+    grid-column: 1;
+    margin-top: clamp(1.4rem, 2.6vw, 2.25rem);
   }
 
   .hero__welcome {
-    margin: clamp(1.4rem, 2.6vw, 2.25rem) 0 1.25rem;
+    margin: 1.25rem 0 0;
     color: var(--color-foreground-variant);
     font-size: clamp(0.95rem, 1.55vw, 1.15rem);
   }
 
-  .hero__link {
-    display: inline-flex;
-    min-height: 3.25rem;
-    min-width: 10.75rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.6rem;
-    padding: 0.65rem 0.95rem;
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
-    font-size: 0.78rem;
-    font-weight: 750;
-    letter-spacing: 0.095em;
-    text-transform: uppercase;
-    transition: color 220ms ease, background-color 220ms ease;
-  }
+  .hero__button { width: 10.75rem; }
 
-  .hero__link:hover {
-    background: var(--color-primary);
-    color: var(--color-surface);
-  }
-
-  .hero__link span { font-size: 1.15rem; }
-
-  .hero__visual {
-    position: relative;
-    display: grid;
-    aspect-ratio: 1.13;
-    align-items: center;
-    overflow: hidden;
-    border: 1px solid #4d3e30;
-    background: radial-gradient(ellipse at 50% 48%, #4d3829, #211a15 76%);
-  }
-
-  .hero__visual::before,
-  .hero__visual::after {
-    position: absolute;
-    inset: 8% 19% 9%;
-    border: 1px solid #d4b27b42;
-    border-radius: 50% 50% 0 0 / 36% 36% 0 0;
-    content: '';
-  }
-
-  .hero__visual::after {
-    inset: 11% 22% 12%;
-    border-color: #d4b27b28;
-  }
-
-  .hero__visual img {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transform: scale(1.09);
+  @media (min-width: 681px) {
+    .hero__booking {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero__welcome { margin: 0; }
+    .hero__button :global(.book-button) { justify-content: space-between; }
+    .hero__button :global(.book-button__arrow) { position: static; }
   }
 
   .hero__caption {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 0.75rem;
+    margin-top: 1.5rem;
     padding-block: 1rem;
     border-block: 1px solid var(--color-divider);
     color: var(--color-primary);
@@ -138,16 +129,55 @@
   }
 
   @media (max-width: 680px) {
-    .hero__main {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
+    .hero::before {
+      top: 5rem;
+      background-image: url('/heroVer.webp');
+      background-position: center top;
     }
 
-    h1 { font-size: clamp(3.4rem, 15.4vw, 6rem); }
-    .hero__visual { aspect-ratio: 1.25; }
+    .hero__main {
+      grid-template-columns: 1fr;
+      min-height: 49rem;
+      align-content: space-between;
+      padding-top: 3rem;
+    }
+
+    .hero__booking {
+      margin-top: 3.5rem;
+      text-align: center;
+    }
+    .hero__button { width: 100%; }
+    .hero__welcome { margin-top: 2rem; }
+    .hero__subtitle { max-width: 25ch; }
+    .hero__title-line { font-size: clamp(1.7rem, 9.2vw, 4.3rem); }
+    h1 em { font-size: 1.85em; }
+    h1 { font-size: clamp(3rem, 12vw, 5rem); }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero__link { transition: none; }
-  }
 </style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.matchMedia().add({
+    desktop: '(min-width: 681px)',
+    mobile: '(max-width: 680px)',
+    motion: '(prefers-reduced-motion: no-preference)',
+  }, (context) => {
+    if (!context.conditions?.motion) return;
+
+    gsap.to(context.conditions.desktop ? '.hero__intro, .hero__booking' : '.hero__intro', {
+      y: context.conditions.desktop ? 45 : 100,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'clamp(top top)',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  });
+</script>

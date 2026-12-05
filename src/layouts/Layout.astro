@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import 'lenis/dist/lenis.css';
 
 interface Props {
   title: string;
@@ -28,12 +29,16 @@ const business = {
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>document.documentElement.classList.add('is-loading', 'hero-entering');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#171411" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical.href} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -48,7 +53,10 @@ const business = {
   <body>
     <slot />
     <script>
+      import Lenis from 'lenis';
       import '../scripts/scroll';
+
+      new Lenis({ autoRaf: true, overscroll: false });
     </script>
   </body>
 </html>
