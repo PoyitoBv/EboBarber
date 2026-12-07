@@ -128,6 +128,7 @@ const servicios = [
         pin: true,
         scrub: true,
         invalidateOnRefresh: true,
+        onRefresh: () => stage.style.setProperty('--services-cover-height', `${section.offsetHeight}px`),
         onUpdate: (self) => gsap.set(progress, { scaleY: self.progress }),
       },
     });
@@ -160,6 +161,7 @@ const servicios = [
     return () => {
       window.removeEventListener('resize', onResize);
       splits.flat().forEach((split) => split.revert());
+      stage.style.removeProperty('--services-cover-height');
       stage.classList.remove('services__stage--animated');
       section.classList.remove('services--animated');
     };
@@ -245,6 +247,7 @@ const servicios = [
   }
 
   @media (min-width: 761px) {
+    .services__menu { margin-top: 100svh; }
     .services--desktop-opening { padding-top: 0; background: #fff; }
     .services--desktop-opening .services__stage {
       position: relative;
@@ -257,7 +260,8 @@ const servicios = [
       top: 0;
       left: 50%;
       width: 100vw;
-      height: max(200svh, 100%);
+      height: calc(100% + max(40px, var(--section-space)));
+      min-height: 200svh;
       translate: -50% 0;
       display: flex;
       overflow: clip;
@@ -324,6 +328,8 @@ const servicios = [
       position: absolute;
       z-index: 2;
       inset: 0 calc(-1 * var(--gutter));
+      bottom: auto;
+      height: max(100%, var(--services-cover-height, 100%));
       display: flex;
       overflow: clip;
       pointer-events: none;

@@ -13,6 +13,7 @@ import BookButton from './widgets/BookButton.astro';
       <div class="booking__primary"><BookButton mode="expanded" label="Reserve your chair" /></div>
       <BookButton mode="expanded" label="Manage my booking" />
     </div>
+    <p class="booking__walk-ins" data-reveal-item>Walk-ins welcome.</p>
   </div>
   <div class="booking__divider booking__divider--bottom" aria-hidden="true"><span></span><i></i><span></span></div>
 </section>
@@ -89,6 +90,12 @@ import BookButton from './widgets/BookButton.astro';
   .booking__primary :global(.book-button::before) { background: var(--color-surface); }
   .booking__primary :global(.book-button:hover),
   .booking__primary :global(.book-button:focus-visible) { color: var(--color-primary); }
+
+  .booking__walk-ins {
+    margin-top: 1.25rem;
+    color: var(--color-foreground-variant);
+    font-size: 0.9rem;
+  }
 
   @media (max-width: 560px) {
     .booking__actions { grid-template-columns: 1fr; }

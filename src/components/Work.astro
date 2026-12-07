@@ -1,13 +1,14 @@
 ---
 import Title from './widgets/Title.astro';
 const estilos = [
-  { imagen: '/photos/haircut-1.webp', width: 992, alt: 'Side view of a short brown haircut with a skin fade' },
-  { imagen: '/photos/haircut-2.webp', width: 930, alt: 'Dark textured haircut with faded sides' },
-  { imagen: '/photos/haircut-3.webp', width: 903, alt: 'Back and side view of a dark tapered haircut' },
-  { imagen: '/photos/haircut-4.webp', width: 793, alt: 'Side view of a fade with longer dark hair on top' },
-  { imagen: '/photos/haircut-5.webp', width: 904, alt: 'Back view of a short brown haircut with faded sides' },
-  { imagen: '/photos/haircut-6.webp', width: 900, alt: 'Dark fade haircut with two shaved lines on the side' },
-  { imagen: '/photos/haircut-7.webp', width: 900, alt: 'Back and side view of a blond haircut with a skin fade' },
+  { imagen: '/photos/gallery-1.webp', width: 1056, height: 962, alt: 'Child’s haircut with blond highlights and shaved designs' },
+  { imagen: '/photos/gallery-2.webp', width: 1260, height: 1344, alt: 'Dark styled haircut with a fade and trimmed beard' },
+  { imagen: '/photos/gallery-3.webp', width: 1040, height: 1052, alt: 'Child’s blond haircut with faded sides' },
+  { imagen: '/photos/gallery-4.webp', width: 1188, height: 1270, alt: 'Dark swept-back haircut with a tapered fade' },
+  { imagen: '/photos/gallery-5.webp', width: 942, height: 1032, alt: 'Curly haircut with a fade and shaved lines' },
+  { imagen: '/photos/gallery-6.webp', width: 1134, height: 1210, alt: 'Brown swept-back haircut with a tapered neckline' },
+  { imagen: '/photos/gallery-7.webp', width: 830, height: 1044, alt: 'Brown textured haircut with a skin fade' },
+  { imagen: '/photos/gallery-8.webp', width: 980, height: 1184, alt: 'Long locs with a faded side and shaved line' },
 ];
 ---
 <section id="work" class="work section-pad" aria-labelledby="work-title">
@@ -22,9 +23,9 @@ const estilos = [
   </div>
   <div class="work__gallery">
     <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos" data-lenis-prevent-horizontal>
-      {estilos.map(({ imagen, width, alt }, index) => (
+      {estilos.map(({ imagen, width, height, alt }, index) => (
         <li class={`work__frame work__frame--${index % 4 + 1}`}>
-          <img class="work__photo" src={imagen} alt={alt} width={width} height="1200" loading="lazy" decoding="async" />
+          <img class="work__photo" src={imagen} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
           <img class="work__frame-image" src={`/marcos/marco${index % 4 + 1}-optimizado.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         </li>
       ))}
