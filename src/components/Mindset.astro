@@ -1,0 +1,45 @@
+<section class="mindset py-80 text-center" aria-labelledby="mindset-title">
+  <div class="mx-auto w-[min(calc(100%-2*var(--gutter)),87rem)]">
+
+    <h2 id="mindset-title" class="text-primary text-sm md:text-lg font-[750] tracking-[0.19em] leading-[1.45] uppercase">
+      Our mindset
+    </h2>
+    
+    <p class="mx-auto mt-2 max-w-[36ch] font-(family-name:--serif) text-[clamp(1.5rem,3vw,2.75rem)] leading-[1.3]">
+      Mo's Barber opened its doors in July 2023 with a mission to deliver top-tier barbering services in a modern, welcoming space where clients of all ages feel at home. Our experienced and friendly team takes pride in understanding what each client wants, ensuring every haircut is personal, clean, and precise. Specialising in sharp, perfectly blended skin fades, we also offer classic scissor cuts, beard trims, and stylish line-ups to help you look and feel your best.
+    </p>
+
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const copy = document.querySelector<HTMLElement>('.mindset p');
+  if (copy) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      let completed = false;
+      const split = SplitText.create(copy, {
+        type: 'lines',
+        autoSplit: true,
+        onSplit(self) {
+          if (completed) return;
+          return gsap.from(self.lines, {
+            autoAlpha: 0,
+            y: (index) => 24 * (1 - Math.exp(-index / 3)),
+            duration: 0.55,
+            stagger: { amount: 0.7 },
+            ease: 'power2.out',
+            scrollTrigger: { trigger: copy, start: 'top 80%', once: true },
+            onComplete: () => { completed = true; },
+          });
+        },
+      });
+      return () => split.revert();
+    });
+  }
+</script>

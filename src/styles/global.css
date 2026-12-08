@@ -88,10 +88,12 @@ a, button {
   line-height: 1;
 }
 
-.icon-button:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-surface);
+@media (min-width: 761px) and (hover: hover) {
+  .icon-button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
 }
 
 .icon-button[aria-disabled='true'] {

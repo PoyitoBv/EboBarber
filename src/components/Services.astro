@@ -41,12 +41,12 @@ const servicios = [
 ];
 ---
 <section id="services" class="services section-pad" aria-labelledby="services-title">
+  <div class="services__cover" aria-hidden="true">
+    <div class="services__cover-half services__cover-half--left"><span class="services__cover-line"></span><p class="services__cover-word">Our</p></div>
+    <div class="services__cover-half services__cover-half--right"><span class="services__cover-line"></span><p class="services__cover-word">Services</p></div>
+  </div>
   <div class="wrap services__layout">
     <div class="services__stage">
-    <div class="services__cover" aria-hidden="true">
-      <div class="services__cover-half services__cover-half--left"><span class="services__cover-line"></span><p class="services__cover-word">Our</p></div>
-      <div class="services__cover-half services__cover-half--right"><span class="services__cover-line"></span><p class="services__cover-word">Services</p></div>
-    </div>
     <div class="services__head">
       <div data-reveal>
         <p class="kicker" data-reveal-item>Our services</p>
@@ -93,9 +93,9 @@ const servicios = [
     if (!section) return;
 
     stage.classList.add('services__stage--animated');
-    const cover = stage.querySelector<HTMLElement>('.services__cover');
-    const coverLeft = stage.querySelector<HTMLElement>('.services__cover-half--left');
-    const coverRight = stage.querySelector<HTMLElement>('.services__cover-half--right');
+    const cover = section.querySelector<HTMLElement>('.services__cover');
+    const coverLeft = section.querySelector<HTMLElement>('.services__cover-half--left');
+    const coverRight = section.querySelector<HTMLElement>('.services__cover-half--right');
     section.classList.add('services--animated');
 
     const opening = gsap.timeline({
@@ -116,9 +116,9 @@ const servicios = [
     const section = stage?.closest<HTMLElement>('.services');
     if (!stage || !section) return;
 
-    const cover = stage.querySelector<HTMLElement>('.services__cover');
-    const left = stage.querySelector<HTMLElement>('.services__cover-half--left');
-    const right = stage.querySelector<HTMLElement>('.services__cover-half--right');
+    const cover = section.querySelector<HTMLElement>('.services__cover');
+    const left = section.querySelector<HTMLElement>('.services__cover-half--left');
+    const right = section.querySelector<HTMLElement>('.services__cover-half--right');
     section.classList.add('services--desktop-opening');
 
     const opening = gsap.timeline({
@@ -134,6 +134,7 @@ const servicios = [
 
 <style>
   .services {
+    position: relative;
     --color-primary: #765328;
     --color-divider: #cbbba5;
     color-scheme: light;
@@ -200,12 +201,7 @@ const servicios = [
     .services--desktop-opening .services__cover {
       position: absolute;
       z-index: 2;
-      top: 0;
-      left: 50%;
-      width: 100vw;
-      height: calc(100% + max(40px, var(--section-space)));
-      min-height: 200svh;
-      translate: -50% 0;
+      inset: -1px 0 0;
       display: flex;
       overflow: clip;
       pointer-events: none;
@@ -265,12 +261,10 @@ const servicios = [
       padding-block: max(clamp(3rem, 8svh, 5rem), env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-bottom));
     }
 
-    .services__stage--animated .services__cover {
+    .services--animated .services__cover {
       position: absolute;
       z-index: 2;
-      inset: 0 calc(-1 * var(--gutter));
-      bottom: auto;
-      height: calc(100% + max(40px, var(--section-space)));
+      inset: -1px 0 0;
       display: flex;
       overflow: clip;
       pointer-events: none;

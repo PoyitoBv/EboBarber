@@ -2,6 +2,7 @@
 import Title from './widgets/Title.astro';
 import BookButton from './widgets/BookButton.astro';
 ---
+<div class="about-space">
 <section id="about" class="about" aria-labelledby="about-title">
   <img class="about__corner about__corner--top-left" src="/gold_corner.webp" alt="" aria-hidden="true" />
   <img class="about__corner about__corner--top-right" src="/gold_corner.webp" alt="" aria-hidden="true" />
@@ -19,6 +20,7 @@ import BookButton from './widgets/BookButton.astro';
     </div>
   </div>
 </section>
+</div>
 
 <script>
   import gsap from 'gsap';
@@ -28,10 +30,20 @@ import BookButton from './widgets/BookButton.astro';
 
   const card = document.querySelector<HTMLElement>('.about');
   const details = card?.querySelector<HTMLElement>('.about__details');
+  const space = card?.parentElement;
 
-  if (card && details) {
+  if (card && details && space) {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const reserveSpace = () => {
+        const styles = getComputedStyle(card);
+        const margins = parseFloat(styles.marginTop) + parseFloat(styles.marginBottom);
+        space.style.minHeight = `${card.offsetHeight + details.scrollHeight - details.offsetHeight + margins}px`;
+      };
+      reserveSpace();
       gsap.set(details, { height: 0, autoAlpha: 0, overflow: 'hidden' });
+      const observer = new ResizeObserver(reserveSpace);
+      observer.observe(card);
+      observer.observe(details);
       gsap.to(details, {
         height: 'auto',
         autoAlpha: 1,
@@ -44,11 +56,17 @@ import BookButton from './widgets/BookButton.astro';
         },
         onComplete: () => ScrollTrigger.refresh(),
       });
+      return () => {
+        observer.disconnect();
+        space.style.removeProperty('min-height');
+      };
     });
   }
 </script>
 
 <style>
+  .about-space { display: grid; align-items: start; }
+
   .about {
     position: relative;
     isolation: isolate;
@@ -77,7 +95,7 @@ import BookButton from './widgets/BookButton.astro';
     line-height: 1.1;
   }
 
-  .about__story :global(h2) { margin-top: 0.75rem; }
+  .about__story :global(h2) { margin-top: 0.75rem; color: #fff; }
 
   .about__copy {
     max-width: 42ch;

@@ -45,14 +45,17 @@ const { href = 'https://mos-sharp-style-barber.co.uk/book', label = 'Book now', 
     transition: transform 0.3s ease;
   }
 
-  .book-button:hover,
   .book-button:focus-visible {
     color: var(--color-surface);
   }
 
-  .book-button:hover::before,
   .book-button:focus-visible::before {
     transform: scaleY(1);
+  }
+
+  @media (min-width: 761px) and (hover: hover) {
+    .book-button:hover { color: var(--color-surface); }
+    .book-button:hover::before { transform: scaleY(1); }
   }
 
   .book-button__arrow { font-size: 1.15rem; }

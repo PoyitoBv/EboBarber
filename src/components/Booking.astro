@@ -88,8 +88,11 @@ import BookButton from './widgets/BookButton.astro';
   }
 
   .booking__primary :global(.book-button::before) { background: var(--color-surface); }
-  .booking__primary :global(.book-button:hover),
   .booking__primary :global(.book-button:focus-visible) { color: var(--color-primary); }
+
+  @media (min-width: 761px) and (hover: hover) {
+    .booking__primary :global(.book-button:hover) { color: var(--color-primary); }
+  }
 
   .booking__walk-ins {
     margin-top: 1.25rem;

@@ -62,39 +62,57 @@ for (let i = 0; i < estilos.length;) {
   const progressFill = document.querySelector<HTMLElement>('.work__progress-fill');
 
   if (photos && gallery) {
+    let scrollDistance = 0;
+    const measureDistance = () => {
+      scrollDistance = Math.max(0, photos.scrollWidth - photos.clientWidth);
+    };
     const updateProgress = () => {
       if (!progressFill) return;
-      const distance = photos.scrollWidth - photos.clientWidth;
-      const progress = distance > 0 ? Math.max(0, Math.min(1, photos.scrollLeft / distance)) : 0;
+      const progress = scrollDistance > 0 ? Math.max(0, Math.min(1, photos.scrollLeft / scrollDistance)) : 0;
       progressFill.style.transform = `scaleX(${progress})`;
     };
     photos.addEventListener('scroll', updateProgress, { passive: true });
-    new ResizeObserver(updateProgress).observe(photos);
+    new ResizeObserver(() => { measureDistance(); updateProgress(); }).observe(photos);
+    measureDistance();
     updateProgress();
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       photos.classList.add('work__photos--animated');
-      const distance = () => Math.max(0, photos.scrollWidth - photos.clientWidth);
-      let previousProgress: number | undefined;
-      const trigger = ScrollTrigger.create({
-        trigger: gallery,
-        start: 'top bottom',
-        end: 'bottom top',
-        onRefresh: (self) => { previousProgress = self.progress; },
-        onUpdate: (self) => {
-          if (previousProgress !== undefined) {
-            photos.scrollLeft += (self.progress - previousProgress) * distance();
-          }
-          previousProgress = self.progress;
+      measureDistance();
+      const mobile = window.matchMedia('(max-width: 680px)');
+      const scrollAnimation = { progress: 0 };
+      let previousProgress = 0;
+      let remainder = 0;
+      const animation = gsap.to(scrollAnimation, {
+        progress: 1,
+        ease: 'none',
+        onUpdate: () => {
+          const next = photos.scrollLeft + (scrollAnimation.progress - previousProgress) * scrollDistance * (mobile.matches ? 0.55 : 1) + remainder;
+          const bounded = Math.max(0, Math.min(scrollDistance, next));
+          photos.scrollLeft = bounded;
+          remainder = bounded === next ? bounded - photos.scrollLeft : 0;
+          previousProgress = scrollAnimation.progress;
+        },
+        scrollTrigger: {
+          trigger: gallery,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 3,
+          onRefresh: () => {
+            measureDistance();
+            previousProgress = scrollAnimation.progress;
+            remainder = 0;
+          },
         },
       });
 
       return () => {
-        trigger.kill();
+        animation.scrollTrigger?.kill();
+        animation.kill();
         photos.classList.remove('work__photos--animated');
       };
     });
     Promise.all(Array.from(photos.querySelectorAll('img'), (image) => image.decode().catch(() => {})))
-      .then(() => { updateProgress(); ScrollTrigger.refresh(); });
+      .then(() => { measureDistance(); updateProgress(); ScrollTrigger.refresh(); });
   }
 </script>
 
