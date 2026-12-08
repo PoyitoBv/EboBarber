@@ -4,7 +4,7 @@ import BookButton from './widgets/BookButton.astro';
 ---
 <section id="hero" class="hero wrap" aria-labelledby="hero-title">
   <div class="hero__caption">
-    <p>Est. 2026</p>
+    <p>Est. 2023</p>
     <p class="hero__brand">MO'S SHARP STYLE Barber</p>
     <svg class="hero__logo" viewBox="0 0 256 256" role="img" aria-label="MO'S SHARP STYLE Barber">
       <mask id="hero-logo-mask" mask-type="luminance">
@@ -154,6 +154,15 @@ import BookButton from './widgets/BookButton.astro';
       min-height: 49rem;
       align-content: space-between;
       padding-top: 3rem;
+    }
+
+    .hero__intro::before {
+      position: absolute;
+      z-index: -1;
+      inset: -3rem calc(-1 * var(--gutter)) -5rem;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--color-surface) 85%, transparent), color-mix(in srgb, var(--color-surface) 60%, transparent) 55%, transparent);
+      pointer-events: none;
+      content: '';
     }
 
     .hero__booking {

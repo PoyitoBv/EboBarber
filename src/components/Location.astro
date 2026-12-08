@@ -1,5 +1,6 @@
 ---
 import Title from './widgets/Title.astro';
+const mapUrl = 'https://maps.app.goo.gl/npUEeYLCwXBp2Xw67';
 ---
 <section id="location" class="location section-pad" aria-labelledby="location-title">
   <div class="location__grid wrap">
@@ -7,8 +8,13 @@ import Title from './widgets/Title.astro';
       <div data-reveal>
         <Title id="location-title" class="display-title">See you here</Title>
         <address data-reveal-item>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=130a+Slateford+Road%2C+Edinburgh%2C+EH14+1LR" target="_blank" rel="noopener noreferrer">130a Slateford Road<br />Edinburgh EH14 1LR <span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
+          <a href={mapUrl} target="_blank" rel="noopener noreferrer">>280 Leith Walk,<br />Edinburgh EH6 5BX<span class="arrow-icon arrow-icon--up-right" aria-hidden="true"></span></a>
         </address>
+        <figure data-reveal-item>
+          <a href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label="View location on Google Maps">
+            <img src="/local.webp" alt="Inside MO'S SHARP STYLE Barber" width="1200" height="1200" loading="lazy" decoding="async" />
+          </a>
+        </figure>
       </div>
 
       <div class="location__details" data-reveal>
@@ -102,6 +108,8 @@ import Title from './widgets/Title.astro';
   }
 
   figure {
+    max-width: 29rem;
+    margin-top: 1.5rem;
     padding: clamp(0.4rem, 1.05vw, 0.95rem);
     border: 1px solid #65503e;
   }

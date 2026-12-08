@@ -1,15 +1,29 @@
 ---
 import Title from './widgets/Title.astro';
 const estilos = [
-  { imagen: '/photos/gallery-1.webp', width: 1056, height: 962, alt: 'Child’s haircut with blond highlights and shaved designs' },
-  { imagen: '/photos/gallery-2.webp', width: 1260, height: 1344, alt: 'Dark styled haircut with a fade and trimmed beard' },
-  { imagen: '/photos/gallery-3.webp', width: 1040, height: 1052, alt: 'Child’s blond haircut with faded sides' },
+  { imagen: '/photos/gallery-new-6.webp', width: 686, height: 1200, alt: 'Short dark haircut with a fade and shaped beard', position: '50% 56%' },
+  { imagen: '/photos/gallery-new-4.webp', width: 900, height: 1200, alt: 'Braided hairstyle with faded sides', position: '50% 55%' },
   { imagen: '/photos/gallery-4.webp', width: 1188, height: 1270, alt: 'Dark swept-back haircut with a tapered fade' },
-  { imagen: '/photos/gallery-5.webp', width: 942, height: 1032, alt: 'Curly haircut with a fade and shaved lines' },
+  { imagen: '/photos/gallery-new-3.webp', width: 679, height: 1200, alt: 'Short textured haircut with a fade and beard', position: '50% 52%' },
+  { imagen: '/photos/gallery-5.webp', width: 1056, height: 962, alt: 'Child’s haircut with blond highlights and shaved designs' },
+  { imagen: '/photos/gallery-new-7.webp', width: 684, height: 1200, alt: 'Dark curly haircut with a fade', position: '50% 58%' },
   { imagen: '/photos/gallery-6.webp', width: 1134, height: 1210, alt: 'Brown swept-back haircut with a tapered neckline' },
+  { imagen: '/photos/gallery-new-1.webp', width: 677, height: 1200, alt: 'Brown textured haircut viewed from the side', position: '50% 57%' },
   { imagen: '/photos/gallery-7.webp', width: 830, height: 1044, alt: 'Brown textured haircut with a skin fade' },
-  { imagen: '/photos/gallery-8.webp', width: 980, height: 1184, alt: 'Long locs with a faded side and shaved line' },
+  { imagen: '/photos/gallery-new-5.webp', width: 678, height: 1200, alt: 'Short dark haircut with a skin fade', position: '50% 60%' },
+  { imagen: '/photos/gallery-new-2.webp', width: 677, height: 1200, alt: 'Interior of the barbershop with styling chairs', position: '50% 50%' },
 ];
+const columnas = [];
+for (let i = 0; i < estilos.length;) {
+  const count: number = columnas.length % 4 === 0 && estilos.length - i >= 2 ? 2 : 1;
+  columnas.push({
+    fotos: estilos.slice(i, i + count).map((foto, index) => ({
+      ...foto,
+      frame: count === 2 ? (index === 0 ? 1 : 4) : columnas.length % 4 + 1,
+    })),
+  });
+  i += count;
+}
 ---
 <section id="work" class="work section-pad" aria-labelledby="work-title">
   <div class="wrap">
@@ -23,14 +37,18 @@ const estilos = [
   </div>
   <div class="work__gallery">
     <ul id="work-photos" class="work__photos" tabindex="0" aria-label="Haircut photos" data-lenis-prevent-horizontal>
-      {estilos.map(({ imagen, width, height, alt }, index) => (
-        <li class={`work__frame work__frame--${index % 4 + 1}`}>
-          <img class="work__photo" src={imagen} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-          <img class="work__frame-image" src={`/marcos/marco${index % 4 + 1}-optimizado.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      {columnas.map(({ fotos }) => (
+        <li class:list={[{ 'work__column--stacked': fotos.length === 2 }]}>
+          {fotos.map(({ imagen, width, height, alt, position, frame }) => (
+            <div class={`work__frame work__frame--${frame}`}>
+              <img class="work__photo" src={imagen} alt={alt} width={width} height={height} style={position ? `object-position: ${position}` : undefined} loading="lazy" decoding="async" />
+              <img class="work__frame-image" src={`/marcos/marco${frame}-optimizado.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
+          ))}
         </li>
       ))}
     </ul>
-
+    <div class="work__progress" aria-hidden="true"><span class="work__progress-fill"></span></div>
   </div>
 </section>
 
@@ -41,48 +59,42 @@ const estilos = [
   gsap.registerPlugin(ScrollTrigger);
   const photos = document.querySelector<HTMLElement>('#work-photos');
   const gallery = document.querySelector<HTMLElement>('.work__gallery');
+  const progressFill = document.querySelector<HTMLElement>('.work__progress-fill');
 
   if (photos && gallery) {
+    const updateProgress = () => {
+      if (!progressFill) return;
+      const distance = photos.scrollWidth - photos.clientWidth;
+      const progress = distance > 0 ? Math.max(0, Math.min(1, photos.scrollLeft / distance)) : 0;
+      progressFill.style.transform = `scaleX(${progress})`;
+    };
+    photos.addEventListener('scroll', updateProgress, { passive: true });
+    new ResizeObserver(updateProgress).observe(photos);
+    updateProgress();
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       photos.classList.add('work__photos--animated');
-      gallery.classList.add('work__gallery--animated');
-      const distance = () => Math.max(0, photos.scrollWidth - gallery.clientWidth);
-      if (CSS.supports('animation-timeline: view()')) {
-        const updateDistance = () => gallery.style.setProperty('--gallery-distance', `${distance()}px`);
-        updateDistance();
-        gallery.classList.add('work__gallery--native');
-        const observer = new ResizeObserver(updateDistance);
-        observer.observe(gallery);
-        observer.observe(photos);
-        return () => {
-          observer.disconnect();
-          gallery.classList.remove('work__gallery--native', 'work__gallery--animated');
-          gallery.style.removeProperty('--gallery-distance');
-          photos.classList.remove('work__photos--animated');
-        };
-      }
-      const animation = gsap.timeline({
-        scrollTrigger: {
-          trigger: gallery,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-          invalidateOnRefresh: true,
+      const distance = () => Math.max(0, photos.scrollWidth - photos.clientWidth);
+      let previousProgress: number | undefined;
+      const trigger = ScrollTrigger.create({
+        trigger: gallery,
+        start: 'top bottom',
+        end: 'bottom top',
+        onRefresh: (self) => { previousProgress = self.progress; },
+        onUpdate: (self) => {
+          if (previousProgress !== undefined) {
+            photos.scrollLeft += (self.progress - previousProgress) * distance();
+          }
+          previousProgress = self.progress;
         },
       });
-      animation.to(photos, { x: () => -distance(), ease: 'none', autoRound: false }, 0);
-      animation.fromTo(photos.children,
-        { x: (index: number) => index % 2 === 0 ? 48 : -48 },
-        { x: (index: number) => index % 2 === 0 ? -48 : 48, ease: 'none', autoRound: false },
-        0,
-      );
+
       return () => {
+        trigger.kill();
         photos.classList.remove('work__photos--animated');
-        gallery.classList.remove('work__gallery--animated');
       };
     });
     Promise.all(Array.from(photos.querySelectorAll('img'), (image) => image.decode().catch(() => {})))
-      .then(() => ScrollTrigger.refresh());
+      .then(() => { updateProgress(); ScrollTrigger.refresh(); });
   }
 </script>
 
@@ -104,11 +116,11 @@ const estilos = [
   }
 
   .work__photos {
-    --photo-gap: clamp(0.75rem, 2vw, 1.75rem);
-    display: grid;
-    grid-auto-columns: calc((90% - 3 * var(--photo-gap)) / 4);
-    grid-auto-flow: column;
-    gap: var(--photo-gap);
+    --frame-width: 22.5vw;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
     overflow-x: auto;
     padding: 1rem 0 2.5rem;
     scroll-snap-type: x mandatory;
@@ -117,58 +129,41 @@ const estilos = [
 
   .work__photos::-webkit-scrollbar { display: none; }
 
-  .work__gallery--animated { overflow: hidden; }
+  .work__progress {
+    width: 100px;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-divider);
+  }
+
+  .work__progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
 
   .work__photos--animated {
-    width: max-content;
-    grid-auto-columns: calc((90vw - 3 * var(--photo-gap)) / 4);
-    overflow: visible;
-    padding-left: 100vw;
+    padding-left: 50vw;
     scroll-snap-type: none;
-    will-change: transform;
-  }
-
-  .work__photos--animated li { will-change: transform; }
-
-  .work__gallery--native { view-timeline: --gallery block; }
-
-  .work__gallery--native .work__photos {
-    animation: gallery-slide 1ms linear both;
-    animation-timeline: --gallery;
-    animation-range: entry 0% exit 100%;
-  }
-
-  .work__gallery--native li {
-    animation: gallery-parallax 1ms linear both;
-    animation-timeline: --gallery;
-    animation-range: entry 0% exit 100%;
-  }
-
-  .work__gallery--native li:nth-child(even) { animation-name: gallery-parallax-reverse; }
-
-  @keyframes gallery-slide {
-    to { transform: translateX(calc(-1 * var(--gallery-distance, 0px))); }
-  }
-
-  @keyframes gallery-parallax {
-    from { transform: translateX(48px); }
-    to { transform: translateX(-48px); }
-  }
-
-  @keyframes gallery-parallax-reverse {
-    from { transform: translateX(-48px); }
-    to { transform: translateX(48px); }
   }
 
   li {
     position: relative;
     scroll-snap-align: start;
-    align-self: start;
+    flex: 0 0 var(--frame-width);
   }
 
-  li:nth-child(4n + 1), li:nth-child(7n + 3) { width: 78%; justify-self: center; }
+  .work__column--stacked {
+    flex-basis: calc(var(--frame-width) * 0.78);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
 
-  li:nth-child(even) { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .work__frame { position: relative; }
 
   .work__frame-image {
     display: block;
@@ -190,8 +185,6 @@ const estilos = [
   .work__frame--4 .work__photo { left: 20%; top: 23%; width: 60%; height: 55%; }
 
   @media (max-width: 680px) {
-    .work__photos { grid-auto-columns: 53%; }
-    .work__photos--animated { grid-auto-columns: 53vw; }
-    .work__photos--animated li { will-change: auto; }
+    .work__photos { --frame-width: 53vw; }
   }
 </style>
