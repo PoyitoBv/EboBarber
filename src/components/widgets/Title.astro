@@ -42,10 +42,16 @@ const { as: Tag = 'h2', trigger = 'scroll', ...attributes } = Astro.props;
     const text = title.querySelector<HTMLElement>('.title__text');
     if (!text) return;
 
+    const accessibleText = text.cloneNode(true) as HTMLElement;
+    accessibleText.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+    title.setAttribute('aria-label', (accessibleText.textContent ?? '').replace(/\s+/g, ' ').trim());
+    text.setAttribute('aria-hidden', 'true');
+
     let animation: gsap.core.Timeline;
     let revealed = false;
     SplitText.create(text, {
       type: 'lines',
+      aria: 'none',
       linesClass: 'title__line',
       autoSplit: true,
       onSplit(split) {

@@ -5,8 +5,7 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Set the public URL at build time once the deployment address is known.
-const site = process.env.SITE_URL?.trim() || undefined;
+const site = process.env.SITE_URL?.trim() || 'https://mossharpstypebarber.netlify.app/';
 
 export default defineConfig({
   site,

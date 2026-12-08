@@ -84,7 +84,7 @@
   }
 
   @keyframes loading-retract {
-    from { transform: scaleX(1); }
+    from { transform: var(--loading-current, scaleX(1)); }
     to { transform: scaleX(0); }
   }
 
@@ -114,11 +114,17 @@
     const hero = document.querySelector<HTMLElement>('.hero');
     const background = hero && getComputedStyle(hero, '::before').backgroundImage;
     const imageUrl = background && /^url\(["']?(.*?)["']?\)$/.exec(background)?.[1];
-    const heroImage = new Image();
-    if (imageUrl) heroImage.src = imageUrl;
-    const ready = imageUrl ? heroImage.decode().catch(() => undefined) : Promise.resolve();
+    const logoUrl = hero?.querySelector('image')?.getAttribute('href');
+    const loadImage = (url: string | null | undefined) => {
+      if (!url) return Promise.resolve();
+      const image = new Image();
+      image.src = url;
+      return image.decode().catch(() => undefined);
+    };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    Promise.all([ready, new Promise(resolve => setTimeout(resolve, reducedMotion ? 0 : 1200))]).then(() => {
+    Promise.all([loadImage(imageUrl), loadImage(logoUrl), new Promise(resolve => setTimeout(resolve, reducedMotion ? 0 : 600))]).then(() => {
+      const progress = screen.querySelector<HTMLElement>('.loading-screen__progress');
+      if (progress) progress.style.setProperty('--loading-current', getComputedStyle(progress).transform);
       screen.classList.add('is-retracting');
       setTimeout(() => {
         screen.classList.add('is-finished');
